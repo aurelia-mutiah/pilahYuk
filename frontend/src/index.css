@@ -52,6 +52,22 @@
   --nav-inactive: #777;
   --app-glow: #e4edd9;
   --icon-btn-font: 19px;
+
+  --warning-bg: #fff0c0;
+  --warning-ink: #744417;
+  --warning-bar: #f0ad23;
+  --dropzone-border: #a9c2a2;
+  --dropzone-bg: #f7faf1;
+  --dropzone-min-h: 320px;
+  --dropzone-icon: 85px;
+  --dropzone-hint: #778473;
+  --photo-bg: #e9e9e2;
+  --photo-max-h: 430px;
+  --result-photo-bg: #edf3e4;
+  --result-photo-h: 365px;
+  --detect-card-min-h: 350px;
+  --guide-ink: #344137;
+  --guide-check-size: 20px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -86,6 +102,6 @@ ul, ol { margin: 0; }
 .skip-link:focus { top: 12px; }
 
 @media (max-width: 720px) {
-  :root { --header-h: 67px; }
+  :root { --header-h: 67px; --result-photo-h: 270px; }
   .wrap { padding: 0 18px; }
 }
