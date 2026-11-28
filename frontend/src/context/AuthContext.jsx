@@ -37,13 +37,21 @@ export function AuthProvider({ children }) {
     setStatus('authenticated')
   }, [])
 
+  const refresh = useCallback(async () => {
+    const { user: fresh } = await getMe()
+    setUser(fresh)
+  }, [])
+
   const logout = useCallback(async () => {
     // Sesi lokal tetap dikosongkan walau backend tidak terjangkau.
     await logoutRequest().catch(() => {})
     clearSession()
   }, [clearSession])
 
-  const value = useMemo(() => ({ user, status, login, logout }), [user, status, login, logout])
+  const value = useMemo(
+    () => ({ user, status, login, logout, refresh }),
+    [user, status, login, logout, refresh],
+  )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

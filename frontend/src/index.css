@@ -87,6 +87,14 @@
   --bar-organic: #69a66d;
   --impact-art-h: 115px;
   --impact-art-h-small: 85px;
+  --squad-input-h: 50px;
+  --squad-choice-min-h: 265px;
+  --squad-icon: 75px;
+  --squad-icon-gap: 20px;
+  --squad-art-w: clamp(84px, 22%, 140px);
+  --squad-art-h: calc(var(--squad-icon) + var(--squad-icon-gap));
+  --squad-art-inset: 14px;
+  --member-line: #ebede5;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
