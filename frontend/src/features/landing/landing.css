@@ -1,3 +1,8 @@
+:root {
+  --photo-glow: radial-gradient(ellipse at 42% 42%, #eef4e5 0%, #c2d3b3 62%, #99b294 100%);
+  --result-thumb-bg: #edf3e4;
+}
+
 .landing-hero {
   position: relative; overflow: hidden; padding: 50px 0 30px;
   background:
@@ -29,6 +34,7 @@
   position: relative; overflow: hidden; width: 45%; height: 337px;
   border-radius: 34px; border: 7px solid #fff; box-shadow: var(--shadow);
   transform: rotate(-5deg);
+  background: var(--photo-glow);
 }
 .photo-card .illus-slot { border-radius: 27px; border: 0; font-size: 12px; align-content: start; padding-top: 18px; }
 .photo-corner { position: absolute; inset: 21% 14.6% 21.5%; border: 2px dashed #fff; border-radius: 16px; pointer-events: none; }
@@ -55,6 +61,7 @@
 .floating-guide ul { padding-left: 20px; line-height: 1.9; margin-top: 6px; }
 .result-top { display: flex; gap: 14px; }
 .result-top .illus-slot { width: 95px; height: 106px; flex: none; }
+.result-top .illus-slot.has-image { background: var(--result-thumb-bg); border-radius: 16px; }
 .float-label { font-size: 12px; color: #666; }
 .floating-result strong { display: block; font: 700 18px var(--font-head); }
 .confidence { font-size: 12px; margin-top: 6px; }
@@ -113,7 +120,7 @@
 .category-card.organic   { background: var(--organic-soft); }
 .category-card.inorganic { background: var(--inorganic-soft); }
 .category-card.hazard    { background: var(--hazard-soft); }
-.category-card .illus-slot { position: absolute; top: 10px; right: 7px; width: 57%; height: 158px; border-radius: 25px; mix-blend-mode: multiply; }
+.category-card .illus-slot { position: absolute; top: 10px; right: 7px; width: 54%; height: 53%; border-radius: 25px; }
 .category-card .illus-slot img { object-fit: contain; }
 .category-card.hazard .illus-slot { width: 48%; height: 126px; top: 10.5px; }
 .category-card h3 { position: relative; margin: 70px 0 3px; }
