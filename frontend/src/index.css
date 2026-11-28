@@ -44,6 +44,7 @@
   --font-head: 'Poppins', sans-serif;
   --font-body: 'DM Sans', sans-serif;
   --header-h: 80px;
+  --user-name-max: 16ch;
   --bottom-nav-h: 68px;
   --bottom-nav-icon: 21px;
   --bottom-nav-bg: #fffefbf7;
