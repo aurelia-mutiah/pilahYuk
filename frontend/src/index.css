@@ -19,12 +19,26 @@
   --inorganic-ink: #795500;
   --hazard: #ee6537;
   --hazard-soft: #fff0e6;
+  --organic-badge-bg: #daf0d7;
+  --organic-badge-ink: #176d3e;
+  --hazard-badge-bg: #ffe0d5;
+  --hazard-badge-ink: #ab3718;
+  --danger-bg: #ffe1d8;
+  --danger-ink: #a72f15;
+  --spinner-track: #d4e5d2;
 
   --radius: 24px;
   --shadow: 0 12px 42px #28492a0b;
   --font-head: 'Poppins', sans-serif;
   --font-body: 'DM Sans', sans-serif;
   --header-h: 80px;
+  --bottom-nav-h: 68px;
+  --bottom-nav-icon: 21px;
+  --bottom-nav-bg: #fffefbf7;
+  --bottom-nav-line: #dde7d7;
+  --nav-inactive: #777;
+  --app-glow: #e4edd9;
+  --icon-btn-font: 19px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

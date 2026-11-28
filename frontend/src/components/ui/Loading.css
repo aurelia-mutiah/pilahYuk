@@ -1,0 +1,8 @@
+.loading { text-align: center; padding: 56px 0; }
+.spinner {
+  height: 75px; width: 75px; margin: 0 auto 25px;
+  border: 7px solid var(--spinner-track); border-top-color: var(--green2); border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
