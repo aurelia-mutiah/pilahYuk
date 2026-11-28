@@ -15,6 +15,7 @@ import SquadPage from './pages/SquadPage'
 import TentangPage from './pages/TentangPage'
 import AppLayout from './components/layout/AppLayout'
 import PublicLayout from './components/layout/PublicLayout'
+import ScrollToTop from './components/layout/ScrollToTop'
 import { ToastProvider } from './components/ui/Toast'
 import { APP_NAV_ITEMS, ROUTES } from './constants/routes'
 import { AuthProvider } from './context/AuthContext'
@@ -28,6 +29,7 @@ function App() {
   return (
     <ToastProvider>
       <AuthProvider>
+        <ScrollToTop />
         <Routes>
           <Route path={ROUTES.LANDING} element={<LandingPage />} />
           <Route element={<PublicLayout />}>

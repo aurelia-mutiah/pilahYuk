@@ -1,6 +1,6 @@
 .site-header {
   height: var(--header-h); position: sticky; top: 0; z-index: 40;
-  background: #fbfaf5f1; backdrop-filter: blur(15px);
+  background: #fbfaf5f1; -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px);
   border-bottom: 1px solid #e7e9df88;
   transition: box-shadow .2s;
 }
@@ -27,6 +27,12 @@
 
 @media (max-width: 1050px) {
   .nav > a { padding: 9px; }
+}
+
+@media (min-width: 721px) and (max-width: 900px) {
+  .header-inner { padding: 0 18px; gap: 12px; }
+  .nav { gap: 2px; }
+  .search-toggle, .header-right .user-name { display: none; }
 }
 
 @media (max-width: 720px) {

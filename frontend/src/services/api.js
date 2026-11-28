@@ -19,37 +19,52 @@ export function createApiError(message, status, code) {
   return error
 }
 
+function classifyNetworkFailure({ timedOut, cancelled }) {
+  if (timedOut) return createApiError('Permintaan terlalu lama', 0, 'TIMEOUT')
+  if (cancelled) return createApiError('Permintaan dibatalkan', 0, 'ABORTED')
+  return createApiError('Koneksi bermasalah', 0, 'NETWORK_ERROR')
+}
+
 export async function apiRequest(
   path,
-  { method = 'GET', body, isFormData = false, timeoutMs = DEFAULT_TIMEOUT_MS, notifyUnauthorized = true } = {},
+  { method = 'GET', body, isFormData = false, timeoutMs = DEFAULT_TIMEOUT_MS, notifyUnauthorized = true, signal } = {},
 ) {
   const headers = {}
   // FormData: biarkan browser mengisi Content-Type beserta boundary-nya.
   if (body && !isFormData) headers['Content-Type'] = 'application/json'
 
-  let res
-  try {
-    res = await fetch(`${API_DOMAIN}/api${path}`, {
-      method,
-      headers,
-      credentials: 'include',
-      signal: AbortSignal.timeout(timeoutMs),
-      body: body ? (isFormData ? body : JSON.stringify(body)) : undefined,
-    })
-  } catch (cause) {
-    const timedOut = cause?.name === 'TimeoutError'
-    throw createApiError(
-      timedOut ? 'Permintaan terlalu lama' : 'Koneksi bermasalah',
-      0,
-      timedOut ? 'TIMEOUT' : 'NETWORK_ERROR',
-    )
-  }
+  // AbortSignal.timeout dan AbortSignal.any tidak ada di Safari iOS lama.
+  const controller = new AbortController()
+  let timedOut = false
+  const timer = setTimeout(() => {
+    timedOut = true
+    controller.abort()
+  }, timeoutMs)
+  if (signal?.aborted) controller.abort()
+  signal?.addEventListener('abort', () => controller.abort(), { once: true })
 
-  if (!res.ok) {
-    const errBody = await res.json().catch(() => ({}))
-    const error = createApiError(errBody.message || `Request gagal (${res.status})`, res.status, errBody.code)
-    if (notifyUnauthorized && error.code === 'UNAUTHORIZED') reportUnauthorized()
-    throw error
+  try {
+    let res
+    try {
+      res = await fetch(`${API_DOMAIN}/api${path}`, {
+        method,
+        headers,
+        credentials: 'include',
+        signal: controller.signal,
+        body: body ? (isFormData ? body : JSON.stringify(body)) : undefined,
+      })
+    } catch {
+      throw classifyNetworkFailure({ timedOut, cancelled: Boolean(signal?.aborted) })
+    }
+
+    if (!res.ok) {
+      const errBody = await res.json().catch(() => ({}))
+      const error = createApiError(errBody.message || `Request gagal (${res.status})`, res.status, errBody.code)
+      if (notifyUnauthorized && error.code === 'UNAUTHORIZED') reportUnauthorized()
+      throw error
+    }
+    return await res.json()
+  } finally {
+    clearTimeout(timer)
   }
-  return res.json()
 }

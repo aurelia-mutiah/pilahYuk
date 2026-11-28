@@ -7,13 +7,17 @@ import Pill from '../../../components/ui/Pill'
 import ProgressBar from '../../../components/ui/ProgressBar'
 import { ROUTES } from '../../../constants/routes'
 import { formatConfidence } from '../../../utils/format'
-import { getCategoryInfo } from '../../../utils/labels'
+import { getCategoryInfo, getSubCategoryInfo } from '../../../utils/labels'
 
 const PROGRESS_TONES = { organic: 'organic', inorganic: 'inorganic', b3: 'hazard' }
 
 function getProgressTone(result) {
   if (result.isLowConfidence) return 'warning'
   return PROGRESS_TONES[getCategoryInfo(result.category).tone] ?? 'organic'
+}
+
+function sameText(a, b) {
+  return String(a ?? '').trim().toLowerCase() === String(b ?? '').trim().toLowerCase()
 }
 
 function Notice({ tone, icon, children }) {
@@ -68,7 +72,10 @@ export default function DetectionResultCard({ result, photoUrl, onReset }) {
           <h2 className="detect-card-title" ref={headingRef} tabIndex={-1}>{guidance.title}</h2>
           <div className="result-tags">
             <CategoryBadge category={category} />
-            <SubCategoryTag subCategory={subCategory} confidence={subConfidence} dimmed={isSubLowConfidence} />
+            <SubCategoryTag
+              subCategory={subCategory} confidence={subConfidence} dimmed={isSubLowConfidence}
+              hideLabel={sameText(getSubCategoryInfo(subCategory).label, guidance.title)}
+            />
           </div>
           {isSubLowConfidence && <p className="result-caption">Jenis spesifik kurang yakin.</p>}
           <p className="result-confidence">Tingkat keyakinan <b>{formatConfidence(confidence)}</b></p>

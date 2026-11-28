@@ -14,10 +14,10 @@ function FailureNotice({ status, error, onRetry }) {
 }
 
 export default function DetectionFlow() {
-  const { status, photo, result, error, selectFile, submit, reset } = useDetection()
+  const { status, photo, result, error, selectFile, submit, cancel, reset } = useDetection()
 
   if (status === 'resizing') return <PreparingProgress />
-  if (status === 'uploading') return <UploadProgress />
+  if (status === 'uploading') return <UploadProgress onCancel={cancel} />
   if (status === 'success') return <DetectionResultCard result={result} photoUrl={photo.previewUrl} onReset={reset} />
 
   if (status === 'preview' || status === 'warming' || status === 'error') {

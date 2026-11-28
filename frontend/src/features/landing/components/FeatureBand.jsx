@@ -10,7 +10,7 @@ export default function FeatureBand() {
           <article className="feature-card" key={f.title}>
             <div className={`round-icon ${f.tone}`}><Icon name={f.icon} /></div>
             <div>
-              <h3>{f.title}</h3>
+              <h2>{f.title}</h2>
               <p>{f.desc}</p>
             </div>
             <AppLink className="icon-btn arrow-mini" href={f.href} aria-label={`Buka ${f.title}`}>

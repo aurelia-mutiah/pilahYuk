@@ -23,13 +23,18 @@ function useUploadStage() {
   return stage
 }
 
-function ProgressCard({ heading, hint }) {
+function ProgressCard({ heading, hint, onCancel }) {
   return (
     <div className="detect-card detect-status" role="status">
       <div className="spinner" aria-hidden="true" />
       <h2>{heading}</h2>
       <p>Mohon tunggu sebentar.</p>
       {hint && <span className="pill">{hint}</span>}
+      {onCancel && (
+        <div className="detect-actions centered">
+          <button className="btn light small" type="button" onClick={onCancel}>Batal</button>
+        </div>
+      )}
     </div>
   )
 }
@@ -38,12 +43,13 @@ export function PreparingProgress() {
   return <ProgressCard heading="Menyiapkan foto…" />
 }
 
-export function UploadProgress() {
+export function UploadProgress({ onCancel }) {
   const stage = useUploadStage()
   return (
     <ProgressCard
       heading={HEADINGS[stage] ?? HEADINGS.recognizing}
       hint={stage === 'warming' ? 'Layanan AI sedang dipanaskan, mohon tunggu' : null}
+      onCancel={onCancel}
     />
   )
 }

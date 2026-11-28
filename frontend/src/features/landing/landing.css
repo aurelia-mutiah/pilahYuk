@@ -90,9 +90,9 @@
 }
 
 .feature-band { background: #dce6d0; padding: 14px 0; }
-.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .feature-card { display: flex; align-items: center; gap: 18px; padding: 18px 22px; }
-.feature-card h3 { font-size: 14px; margin: 0; }
+.feature-card h2 { font-size: 14px; line-height: normal; margin: 0; }
 .feature-card p { font-size: 12px; margin: 2px 0 0; }
 .arrow-mini { margin-left: auto; border-color: #cadbc0; width: 32px; height: 32px; }
 
@@ -125,7 +125,7 @@
 .category-card.hazard .illus-slot { width: 48%; height: 126px; top: 10.5px; }
 .category-card h3 { position: relative; margin: 70px 0 3px; }
 .category-card.hazard h3 { margin-top: 55px; }
-.category-card p { max-width: 90%; margin: 0; font-size: 11px; line-height: 1.5; }
+.category-card p { max-width: 90%; margin: 0; font-size: 11px; line-height: 1.5; color: var(--card-soft-ink); }
 .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
 .tag { font-size: 10px; padding: 5px 10px; border-radius: 20px; background: #fff9; white-space: nowrap; }
 
