@@ -95,6 +95,21 @@
   --squad-art-h: calc(var(--squad-icon) + var(--squad-icon-gap));
   --squad-art-inset: 14px;
   --member-line: #ebede5;
+  --tab-line: #e5e9dd;
+  --rank-ink: #80662a;
+  --leader-sub: #768276;
+  --leader-mine-bg: #e5f2d7;
+  --leader-mine-line: #b8d4a1;
+  --leader-radius: 18px;
+  --rank-art-w: 150px;
+  --rank-art-h: 100px;
+  --rank-spinner: 18px;
+  --rank-spinner-inset: 12px;
+  --rank-tabs-gap: 17px;
+  --tab-gap: 8px;
+  --tab-gap-compact: 6px;
+  --tab-pad-x: 20px;
+  --tab-pad-x-compact: 12px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

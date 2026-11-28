@@ -3,6 +3,7 @@ import LandingPage from './pages/LandingPage'
 import DashboardPage from './pages/DashboardPage'
 import HistoryPage from './pages/HistoryPage'
 import HomePage from './pages/HomePage'
+import LeaderboardPage from './pages/LeaderboardPage'
 import NotFoundPage from './pages/NotFoundPage'
 import PlaceholderPage from './pages/PlaceholderPage'
 import LoginPage from './pages/LoginPage'
@@ -18,7 +19,7 @@ import ProtectedRoute from './features/auth/ProtectedRoute'
 import PublicOnlyRoute from './features/auth/PublicOnlyRoute'
 
 const PUBLIC_PLACEHOLDER_ROUTES = [ROUTES.EDUKASI, ROUTES.PANDUAN, ROUTES.TENTANG]
-const IMPLEMENTED_APP_ROUTES = [ROUTES.HOME, ROUTES.PROFILE, ROUTES.HISTORY, ROUTES.DASHBOARD, ROUTES.SQUAD]
+const IMPLEMENTED_APP_ROUTES = [ROUTES.HOME, ROUTES.PROFILE, ROUTES.HISTORY, ROUTES.DASHBOARD, ROUTES.SQUAD, ROUTES.LEADERBOARD]
 const APP_PLACEHOLDER_ITEMS = APP_NAV_ITEMS.filter(({ to }) => !IMPLEMENTED_APP_ROUTES.includes(to))
 
 function App() {
@@ -46,6 +47,7 @@ function App() {
               <Route path={ROUTES.HISTORY} element={<HistoryPage />} />
               <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
               <Route path={ROUTES.SQUAD} element={<SquadPage />} />
+              <Route path={ROUTES.LEADERBOARD} element={<LeaderboardPage />} />
               <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
             </Route>
           </Route>
