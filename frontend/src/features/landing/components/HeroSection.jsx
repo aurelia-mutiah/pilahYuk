@@ -49,7 +49,7 @@ export default function HeroSection() {
           <div className="hero-results">
             <div className="floating-result">
               <div className="result-top">
-                <IllustrationSlot name="bottle-hero" label="Ilustrasi: botol plastik" />
+                <IllustrationSlot name="bottle" label="Ilustrasi: botol plastik" />
                 <div>
                   <span className="float-label">Hasil Deteksi</span>
                   <strong>Botol Plastik</strong>

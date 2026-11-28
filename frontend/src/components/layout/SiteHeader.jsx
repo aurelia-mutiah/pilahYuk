@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Icon from '../icons/Icon'
 import AppLink from '../ui/AppLink'
 import Button from '../ui/Button'
+import logo from '../../assets/brand/logo.svg'
 import useScrolled from '../../hooks/useScrolled'
 import { NAV_ITEMS, ROUTES } from '../../constants/routes'
 import './SiteHeader.css'
@@ -46,11 +47,7 @@ export default function SiteHeader() {
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} id="top">
       <div className="header-inner">
         <a href="#top" className="brand" aria-label="PilahYuk, ke awal halaman">
-          <svg className="brand-leaf" viewBox="0 0 32 38" aria-hidden="true">
-            <path d="M16 2C6 9 3 18 7 27c2 4 5 6 9 7z" fill="#b3cb61" />
-            <path d="M16 2c10 7 13 16 9 25-2 4-5 6-9 7z" fill="#165031" />
-            <path d="M16 12v26" stroke="#dcebad" strokeWidth="1.6" strokeLinecap="round" />
-          </svg>
+          <img className="brand-mark" src={logo} alt="" aria-hidden="true" width="33" height="36" />
           PilahYuk
         </a>
 
