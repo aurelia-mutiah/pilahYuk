@@ -23,7 +23,7 @@ export const ROUTE_LABELS = {
 }
 
 export const NAV_ITEMS = [
-  { href: '#top', label: 'Beranda', active: true },
+  { href: ROUTES.LANDING, label: 'Beranda' },
   { href: ROUTES.HOME, label: ROUTE_LABELS[ROUTES.HOME] },
   { href: ROUTES.EDUKASI, label: ROUTE_LABELS[ROUTES.EDUKASI] },
   { href: ROUTES.PANDUAN, label: ROUTE_LABELS[ROUTES.PANDUAN] },

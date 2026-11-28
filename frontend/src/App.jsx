@@ -1,24 +1,26 @@
 import { Route, Routes } from 'react-router-dom'
 import LandingPage from './pages/LandingPage'
 import DashboardPage from './pages/DashboardPage'
+import EdukasiPage from './pages/EdukasiPage'
 import HistoryPage from './pages/HistoryPage'
 import HomePage from './pages/HomePage'
 import LeaderboardPage from './pages/LeaderboardPage'
 import NotFoundPage from './pages/NotFoundPage'
+import PanduanPage from './pages/PanduanPage'
 import PlaceholderPage from './pages/PlaceholderPage'
 import LoginPage from './pages/LoginPage'
 import ProfilePage from './pages/ProfilePage'
 import RegisterPage from './pages/RegisterPage'
 import SquadPage from './pages/SquadPage'
+import TentangPage from './pages/TentangPage'
 import AppLayout from './components/layout/AppLayout'
 import PublicLayout from './components/layout/PublicLayout'
 import { ToastProvider } from './components/ui/Toast'
-import { APP_NAV_ITEMS, ROUTE_LABELS, ROUTES } from './constants/routes'
+import { APP_NAV_ITEMS, ROUTES } from './constants/routes'
 import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './features/auth/ProtectedRoute'
 import PublicOnlyRoute from './features/auth/PublicOnlyRoute'
 
-const PUBLIC_PLACEHOLDER_ROUTES = [ROUTES.EDUKASI, ROUTES.PANDUAN, ROUTES.TENTANG]
 const IMPLEMENTED_APP_ROUTES = [ROUTES.HOME, ROUTES.PROFILE, ROUTES.HISTORY, ROUTES.DASHBOARD, ROUTES.SQUAD, ROUTES.LEADERBOARD]
 const APP_PLACEHOLDER_ITEMS = APP_NAV_ITEMS.filter(({ to }) => !IMPLEMENTED_APP_ROUTES.includes(to))
 
@@ -33,9 +35,9 @@ function App() {
               <Route path={ROUTES.LOGIN} element={<LoginPage />} />
               <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
             </Route>
-            {PUBLIC_PLACEHOLDER_ROUTES.map((path) => (
-              <Route key={path} path={path} element={<PlaceholderPage title={ROUTE_LABELS[path]} />} />
-            ))}
+            <Route path={ROUTES.EDUKASI} element={<EdukasiPage />} />
+            <Route path={ROUTES.PANDUAN} element={<PanduanPage />} />
+            <Route path={ROUTES.TENTANG} element={<TentangPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
           <Route element={<ProtectedRoute />}>

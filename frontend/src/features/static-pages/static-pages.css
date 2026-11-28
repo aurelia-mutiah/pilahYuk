@@ -1,0 +1,28 @@
+:root {
+  --guide-art-h: 150px;
+  --guide-art-gap: 15px;
+  --guide-list-gap: 15px;
+  --about-art-w: 30%;
+  --about-art-h: 180px;
+}
+
+.guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.guide-grid > * { min-width: 0; }
+.guide-art { height: var(--guide-art-h); margin-bottom: var(--guide-art-gap); }
+.guide-grid .guide-list { margin: var(--guide-list-gap) 0; }
+
+.about-card { display: flow-root; }
+.about-art { float: right; width: var(--about-art-w); height: var(--about-art-h); margin: 0 0 12px 14px; }
+.about-card .btn, .education-guide .btn { white-space: nowrap; }
+
+@media (max-width: 1050px) {
+  .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .guide-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .about-art { display: none; }
+}
