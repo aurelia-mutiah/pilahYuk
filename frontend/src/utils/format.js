@@ -3,6 +3,10 @@ export function formatConfidence(value) {
   return `${Math.round(value * 100)}%`
 }
 
+export function formatKilograms(value) {
+  return `${Number(value ?? 0).toLocaleString('id-ID', { maximumFractionDigits: 2 })} kg`
+}
+
 export function formatDate(iso) {
   const date = new Date(iso)
   if (Number.isNaN(date.getTime())) return ''
