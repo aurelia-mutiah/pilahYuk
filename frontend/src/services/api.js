@@ -8,6 +8,10 @@ export function setUnauthorizedHandler(handler) {
   unauthorizedHandler = handler
 }
 
+export function reportUnauthorized() {
+  unauthorizedHandler?.()
+}
+
 export function createApiError(message, status, code) {
   const error = new Error(message)
   error.status = status
@@ -44,7 +48,7 @@ export async function apiRequest(
   if (!res.ok) {
     const errBody = await res.json().catch(() => ({}))
     const error = createApiError(errBody.message || `Request gagal (${res.status})`, res.status, errBody.code)
-    if (notifyUnauthorized && error.code === 'UNAUTHORIZED') unauthorizedHandler?.()
+    if (notifyUnauthorized && error.code === 'UNAUTHORIZED') reportUnauthorized()
     throw error
   }
   return res.json()
