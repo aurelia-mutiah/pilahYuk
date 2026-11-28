@@ -3,6 +3,10 @@ import { createApiError, reportUnauthorized } from '../api'
 export const MOCK_MARKER = '__pilahyuk_mock__'
 const MOCK_DELAY_MS = 500
 
+export const SEED_SQUAD_ID = `${MOCK_MARKER}-squad-seed`
+// Skenario yang membuat pengguna sudah menjadi anggota Squad saat login.
+export const SEEDED_SQUAD_SCENARIOS = ['has-squad', 'detail-error']
+
 function readScenarioFromUrl() {
   return new URLSearchParams(window.location.search).get('mock')
 }

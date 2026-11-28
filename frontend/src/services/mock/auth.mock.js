@@ -1,15 +1,17 @@
 import { createApiError } from '../api'
-import './scenario'
+import { SEED_SQUAD_ID, SEEDED_SQUAD_SCENARIOS, getMockScenario } from './scenario'
 
 const MOCK_MARKER = '__pilahyuk_mock__'
 const NETWORK_FAILURE_EMAIL = 'jaringan@example.com'
 const SERVER_FAILURE_EMAIL = 'galat@example.com'
 
-const accounts = [{ id: `${MOCK_MARKER}-1`, name: 'Rina', email: 'rina@example.com', password: 'rahasia123' }]
-let session = null
+const accounts = [
+  { id: `${MOCK_MARKER}-1`, name: 'Rina', email: 'rina@example.com', password: 'rahasia123', squadId: null },
+]
+let sessionAccount = null
 
-function toPublicUser({ id, name, email }) {
-  return { id, name, email }
+function toPublicUser({ id, name, email, squadId }) {
+  return { id, name, email, squadId }
 }
 
 function simulateFailures(email) {
@@ -22,7 +24,7 @@ export async function register({ name, email, password }) {
   if (accounts.some((account) => account.email === email)) {
     throw createApiError('Email sudah terdaftar', 409, 'EMAIL_TAKEN')
   }
-  accounts.push({ id: `${MOCK_MARKER}-${accounts.length + 1}`, name, email, password })
+  accounts.push({ id: `${MOCK_MARKER}-${accounts.length + 1}`, name, email, password, squadId: null })
   return { message: 'Registrasi berhasil' }
 }
 
@@ -30,16 +32,21 @@ export async function login({ email, password }) {
   simulateFailures(email)
   const account = accounts.find((item) => item.email === email && item.password === password)
   if (!account) throw createApiError('Email atau password salah', 401, 'INVALID_CREDENTIALS')
-  session = toPublicUser(account)
-  return { user: session }
+  if (SEEDED_SQUAD_SCENARIOS.includes(getMockScenario())) account.squadId = SEED_SQUAD_ID
+  sessionAccount = account
+  return { user: toPublicUser(account) }
+}
+
+export function getSessionAccount() {
+  if (!sessionAccount) throw createApiError('Sesi tidak valid, silakan login', 401, 'UNAUTHORIZED')
+  return sessionAccount
 }
 
 export async function getMe() {
-  if (!session) throw createApiError('Sesi tidak valid, silakan login', 401, 'UNAUTHORIZED')
-  return { user: session }
+  return { user: toPublicUser(getSessionAccount()) }
 }
 
 export async function logout() {
-  session = null
+  sessionAccount = null
   return { message: 'Logout berhasil' }
 }
