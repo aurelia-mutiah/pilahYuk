@@ -26,3 +26,4 @@
 @media (max-width: 900px) {
   .about-art { display: none; }
 }
+.guide-title { font-size: 19px; line-height: normal; }

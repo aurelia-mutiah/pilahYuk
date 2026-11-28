@@ -9,7 +9,7 @@ export default function GuideCard({ category, fullName, illustration, illustrati
       <div className="guide-art">
         <IllustrationSlot name={illustration} label={illustrationLabel} />
       </div>
-      <h3><CategoryBadge category={category} /> {fullName}</h3>
+      <h2 className="guide-title"><CategoryBadge category={category} /> {fullName}</h2>
       <ul className="guide-list">
         {steps.map((step) => (
           <li key={step}>

@@ -6,6 +6,7 @@ import { AuthContext } from './authContextValue'
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [status, setStatus] = useState('loading')
+  const [sessionExpired, setSessionExpired] = useState(false)
 
   const clearSession = useCallback(() => {
     setUser(null)
@@ -27,13 +28,17 @@ export function AuthProvider({ children }) {
   }, [clearSession])
 
   useEffect(() => {
-    setUnauthorizedHandler(clearSession)
+    setUnauthorizedHandler(() => {
+      setSessionExpired(true)
+      clearSession()
+    })
     return () => setUnauthorizedHandler(null)
   }, [clearSession])
 
   const login = useCallback(async (credentials) => {
     const { user: loggedIn } = await loginRequest(credentials)
     setUser(loggedIn)
+    setSessionExpired(false)
     setStatus('authenticated')
   }, [])
 
@@ -45,12 +50,13 @@ export function AuthProvider({ children }) {
   const logout = useCallback(async () => {
     // Sesi lokal tetap dikosongkan walau backend tidak terjangkau.
     await logoutRequest().catch(() => {})
+    setSessionExpired(false)
     clearSession()
   }, [clearSession])
 
   const value = useMemo(
-    () => ({ user, status, login, logout, refresh }),
-    [user, status, login, logout, refresh],
+    () => ({ user, status, sessionExpired, login, logout, refresh }),
+    [user, status, sessionExpired, login, logout, refresh],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
