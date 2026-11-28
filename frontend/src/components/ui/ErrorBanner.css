@@ -1,0 +1,6 @@
+.error-banner {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 14px 18px; border-radius: 16px;
+  background: var(--danger-bg); color: var(--danger-ink); font-size: 13px;
+}
+.error-banner span { flex: 1 1 auto; }

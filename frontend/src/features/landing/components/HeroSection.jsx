@@ -53,7 +53,7 @@ export default function HeroSection() {
                 <div>
                   <span className="float-label">Hasil Deteksi</span>
                   <strong>Botol Plastik</strong>
-                  <CategoryBadge category="inorganic" />
+                  <CategoryBadge category="Anorganik" />
                   <div className="confidence">Tingkat keyakinan <b>96%</b></div>
                   <ProgressBar value={96} label="Tingkat keyakinan" tone="inorganic" />
                 </div>

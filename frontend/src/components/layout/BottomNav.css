@@ -1,0 +1,15 @@
+.bottom-nav { display: none; }
+
+@media (max-width: 720px) {
+  .bottom-nav {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    height: var(--bottom-nav-h); position: fixed; z-index: 45; bottom: 0; left: 0; right: 0;
+    border-top: 1px solid var(--bottom-nav-line); background: var(--bottom-nav-bg); backdrop-filter: blur(20px);
+  }
+  .bottom-nav a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    font-size: 10px; color: var(--nav-inactive);
+  }
+  .bottom-nav .ic { width: var(--bottom-nav-icon); height: var(--bottom-nav-icon); }
+  .bottom-nav a.active { color: var(--green); font-weight: 800; }
+}

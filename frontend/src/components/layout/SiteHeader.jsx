@@ -1,47 +1,15 @@
-import { useEffect, useRef, useState } from 'react'
 import Icon from '../icons/Icon'
 import AppLink from '../ui/AppLink'
 import Button from '../ui/Button'
 import logo from '../../assets/brand/logo.svg'
+import useMobileMenu from '../../hooks/useMobileMenu'
 import useScrolled from '../../hooks/useScrolled'
 import { NAV_ITEMS, ROUTES } from '../../constants/routes'
 import './SiteHeader.css'
 
 export default function SiteHeader() {
-  const [open, setOpen] = useState(false)
+  const { open, close, toggle, navRef, menuBtnRef } = useMobileMenu()
   const scrolled = useScrolled()
-  const navRef = useRef(null)
-  const menuBtnRef = useRef(null)
-  const close = () => setOpen(false)
-
-  useEffect(() => {
-    if (!open) return undefined
-
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setOpen(false)
-        menuBtnRef.current?.focus()
-      }
-    }
-    const onClick = (e) => {
-      if (!navRef.current?.contains(e.target) && !menuBtnRef.current?.contains(e.target)) {
-        setOpen(false)
-      }
-    }
-    document.addEventListener('keydown', onKeyDown)
-    document.addEventListener('click', onClick)
-    return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      document.removeEventListener('click', onClick)
-    }
-  }, [open])
-
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 721px)')
-    const onChange = (e) => { if (e.matches) setOpen(false) }
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
 
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} id="top">
@@ -83,7 +51,7 @@ export default function SiteHeader() {
             aria-label={open ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={open}
             aria-controls="site-nav"
-            onClick={() => setOpen((v) => !v)}
+            onClick={toggle}
           >
             <Icon name={open ? 'close' : 'menu'} />
           </button>

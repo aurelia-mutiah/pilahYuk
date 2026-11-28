@@ -2,6 +2,7 @@
   display: inline-flex; align-items: center; gap: 5px;
   padding: 6px 12px; border-radius: 22px; font-size: 12px; font-weight: 800;
 }
-.category-badge.organic   { background: #daf0d7; color: #176d3e; }
+.category-badge.organic   { background: var(--organic-badge-bg); color: var(--organic-badge-ink); }
 .category-badge.inorganic { background: var(--inorganic-soft); color: var(--inorganic-ink); }
-.category-badge.b3        { background: #ffe0d5; color: #ab3718; }
+.category-badge.b3        { background: var(--hazard-badge-bg); color: var(--hazard-badge-ink); }
+.category-badge.unknown   { background: var(--mint2); color: var(--muted); }
