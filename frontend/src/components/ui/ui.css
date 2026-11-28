@@ -10,6 +10,8 @@
 .btn.light { background: #fffdf8; color: var(--green); border-color: #cfddc4; }
 .btn.light:hover { background: #f3f7ec; }
 .btn.small { font-size: 12px; padding: 10px 17px; }
+.btn.full { width: 100%; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
 
 .pill {
   display: inline-flex; align-items: center; gap: 7px;

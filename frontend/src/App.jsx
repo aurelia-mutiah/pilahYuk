@@ -2,31 +2,46 @@ import { Route, Routes } from 'react-router-dom'
 import LandingPage from './pages/LandingPage'
 import NotFoundPage from './pages/NotFoundPage'
 import PlaceholderPage from './pages/PlaceholderPage'
+import LoginPage from './pages/LoginPage'
+import ProfilePage from './pages/ProfilePage'
+import RegisterPage from './pages/RegisterPage'
 import AppLayout from './components/layout/AppLayout'
 import PublicLayout from './components/layout/PublicLayout'
 import { ToastProvider } from './components/ui/Toast'
 import { APP_NAV_ITEMS, ROUTE_LABELS, ROUTES } from './constants/routes'
+import { AuthProvider } from './context/AuthContext'
+import ProtectedRoute from './features/auth/ProtectedRoute'
+import PublicOnlyRoute from './features/auth/PublicOnlyRoute'
 
-const PUBLIC_PLACEHOLDER_ROUTES = [ROUTES.LOGIN, ROUTES.REGISTER, ROUTES.EDUKASI, ROUTES.PANDUAN, ROUTES.TENTANG]
+const PUBLIC_PLACEHOLDER_ROUTES = [ROUTES.EDUKASI, ROUTES.PANDUAN, ROUTES.TENTANG]
+const APP_PLACEHOLDER_ITEMS = APP_NAV_ITEMS.filter(({ to }) => to !== ROUTES.PROFILE)
 
 function App() {
   return (
     <ToastProvider>
-      <Routes>
-        <Route path={ROUTES.LANDING} element={<LandingPage />} />
-        <Route element={<PublicLayout />}>
-          {PUBLIC_PLACEHOLDER_ROUTES.map((path) => (
-            <Route key={path} path={path} element={<PlaceholderPage title={ROUTE_LABELS[path]} />} />
-          ))}
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-        {/* TODO(feature/fe-auth): bungkus rute ini dengan ProtectedRoute */}
-        <Route element={<AppLayout />}>
-          {APP_NAV_ITEMS.map(({ to, label }) => (
-            <Route key={to} path={to} element={<PlaceholderPage title={label} />} />
-          ))}
-        </Route>
-      </Routes>
+      <AuthProvider>
+        <Routes>
+          <Route path={ROUTES.LANDING} element={<LandingPage />} />
+          <Route element={<PublicLayout />}>
+            <Route element={<PublicOnlyRoute />}>
+              <Route path={ROUTES.LOGIN} element={<LoginPage />} />
+              <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
+            </Route>
+            {PUBLIC_PLACEHOLDER_ROUTES.map((path) => (
+              <Route key={path} path={path} element={<PlaceholderPage title={ROUTE_LABELS[path]} />} />
+            ))}
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+          <Route element={<ProtectedRoute />}>
+            <Route element={<AppLayout />}>
+              {APP_PLACEHOLDER_ITEMS.map(({ to, label }) => (
+                <Route key={to} path={to} element={<PlaceholderPage title={label} />} />
+              ))}
+              <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+            </Route>
+          </Route>
+        </Routes>
+      </AuthProvider>
     </ToastProvider>
   )
 }

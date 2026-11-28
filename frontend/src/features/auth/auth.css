@@ -1,0 +1,82 @@
+.app-main:has(.auth-layout) { padding-block: clamp(8px, 2vh, 24px); }
+.app-main:has(.auth-layout) ~ .footer { display: none; }
+
+.auth-layout {
+  --auth-pad: clamp(20px, 3.6vh, 42px);
+  --auth-gap: clamp(8px, 1.6vh, 15px);
+  --auth-title-size: clamp(22px, 4vh, 32px);
+  --auth-input-h: clamp(44px, 6vh, 50px);
+  --auth-art-img-h: clamp(110px, 30vh, 280px);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%; max-width: 1000px; margin: 0 auto; overflow: hidden;
+  border-radius: 35px; background: var(--surface); box-shadow: var(--shadow);
+}
+.auth-art, .auth-form { min-width: 0; padding: var(--auth-pad); }
+
+.auth-art { background: radial-gradient(circle at 70% 70%, var(--auth-art-glow), transparent 55%), var(--auth-art-bg); }
+.auth-art > .brand { display: inline-flex; width: auto; max-width: 100%; }
+.auth-art .brand-mark { width: 33px; height: 36px; flex: 0 0 33px; }
+.auth-art h2 { margin: var(--auth-gap) 0 8px; font-size: var(--auth-title-size); }
+.auth-art > img { display: block; width: 100%; height: auto; max-height: var(--auth-art-img-h); object-fit: contain; margin: var(--auth-gap) auto 0; }
+
+.auth-form h1 { margin-bottom: 4px; font-size: var(--auth-title-size); line-height: 1.2; overflow-wrap: anywhere; }
+.auth-form p { margin: 0 0 var(--auth-gap); font-size: 13px; line-height: 1.45; }
+.auth-form form { display: flex; flex-direction: column; gap: var(--auth-gap); }
+
+.auth-notice, .auth-form .error-banner {
+  margin-bottom: var(--auth-gap); padding: 10px 14px; border-radius: 16px; font-size: 13px;
+}
+.auth-notice { background: var(--notice-bg); color: var(--notice-ink); }
+
+.form-field { display: flex; flex-direction: column; gap: 6px; text-align: left; font-weight: 700; font-size: 12px; }
+.form-field input {
+  width: 100%; height: var(--auth-input-h); padding: 0 14px; border: 1px solid var(--field-border); border-radius: 14px;
+  background: var(--surface); color: var(--ink); outline: 0;
+}
+.form-field input:focus { border-color: var(--field-focus); box-shadow: 0 0 0 3px var(--field-focus-ring); }
+.form-field input[aria-invalid='true'] { border-color: var(--form-error); }
+.field-error { color: var(--form-error); font-weight: 400; }
+
+.auth-form .auth-switch { margin: var(--auth-gap) 0 0; text-align: center; }
+.auth-switch a { color: var(--green); font-weight: 800; text-decoration: underline; }
+
+.profile-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin: 0 0 24px; }
+.profile-head h1 { margin: 8px 0 3px; font-size: clamp(29px, 3.4vw, 46px); }
+.profile-head p { margin: 0; }
+.profile-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 22px; }
+.profile-card {
+  padding: 25px; border: 1px solid var(--card-border); border-radius: var(--radius);
+  background: var(--card-bg); box-shadow: var(--shadow);
+}
+.profile-face {
+  display: grid; place-items: center; width: 92px; height: 92px; margin-bottom: 13px;
+  border-radius: 50%; background: var(--avatar-bg); color: var(--green);
+  font-family: var(--font-head); font-weight: 700; font-size: 40px;
+}
+.profile-actions { display: flex; flex-wrap: wrap; gap: 13px; margin: 23px 0; }
+
+@media (min-width: 851px) {
+  .app-main:has(.auth-layout) {
+    display: flex; flex-direction: column;
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100dvh - var(--header-h));
+  }
+  .app-main:has(.auth-layout) > .wrap { width: 100%; margin-block: auto; }
+  .auth-art, .auth-form { display: flex; flex-direction: column; justify-content: center; }
+  .auth-art > .brand { align-self: flex-start; }
+}
+
+@media (max-width: 850px) {
+  .auth-layout { --auth-pad: 28px; --auth-gap: 12px; --auth-title-size: clamp(24px, 6vw, 30px); --auth-art-img-h: 180px; grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .profile-head { align-items: start; flex-direction: column; }
+  .profile-head h1 { font-size: 29px; }
+  .profile-layout { grid-template-columns: 1fr; }
+  .profile-card { padding: 19px; }
+}
+
+@media (max-width: 480px) {
+  .auth-layout { --auth-pad: 22px; --auth-art-img-h: 145px; }
+}
