@@ -26,6 +26,18 @@
   --danger-bg: #ffe1d8;
   --danger-ink: #a72f15;
   --spinner-track: #d4e5d2;
+  --form-error: #b62e20;
+  --field-border: #dfe5da;
+  --field-focus: #6b9e70;
+  --field-focus-ring: #cde9ce;
+  --notice-bg: #e6f1df;
+  --notice-ink: #31562b;
+  --auth-art-bg: #eff4e6;
+  --auth-art-glow: #b9d5a0;
+  --avatar-bg: #dcead2;
+  --card-bg: #fffdf8;
+  --card-border: #e9e8df;
+  --surface: #fff;
 
   --radius: 24px;
   --shadow: 0 12px 42px #28492a0b;

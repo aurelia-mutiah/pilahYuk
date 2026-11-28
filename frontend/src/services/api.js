@@ -2,14 +2,23 @@ import { API_DOMAIN } from '../config/env'
 
 const DEFAULT_TIMEOUT_MS = 20000
 
-function createApiError(message, status, code) {
+let unauthorizedHandler = null
+
+export function setUnauthorizedHandler(handler) {
+  unauthorizedHandler = handler
+}
+
+export function createApiError(message, status, code) {
   const error = new Error(message)
   error.status = status
   error.code = code
   return error
 }
 
-export async function apiRequest(path, { method = 'GET', body, isFormData = false, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+export async function apiRequest(
+  path,
+  { method = 'GET', body, isFormData = false, timeoutMs = DEFAULT_TIMEOUT_MS, notifyUnauthorized = true } = {},
+) {
   const headers = {}
   // FormData: biarkan browser mengisi Content-Type beserta boundary-nya.
   if (body && !isFormData) headers['Content-Type'] = 'application/json'
@@ -34,7 +43,9 @@ export async function apiRequest(path, { method = 'GET', body, isFormData = fals
 
   if (!res.ok) {
     const errBody = await res.json().catch(() => ({}))
-    throw createApiError(errBody.message || `Request gagal (${res.status})`, res.status, errBody.code)
+    const error = createApiError(errBody.message || `Request gagal (${res.status})`, res.status, errBody.code)
+    if (notifyUnauthorized && error.code === 'UNAUTHORIZED') unauthorizedHandler?.()
+    throw error
   }
   return res.json()
 }
