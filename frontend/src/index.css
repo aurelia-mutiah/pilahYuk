@@ -68,6 +68,25 @@
   --detect-card-min-h: 350px;
   --guide-ink: #344137;
   --guide-check-size: 20px;
+
+  --history-photo-w: 88px;
+  --history-photo-h: 86px;
+  --history-placeholder-size: 76px;
+  --history-placeholder-icon: 26px;
+  --history-time: #7a8076;
+  --placeholder-bg: #e7eee1;
+  --placeholder-ink: #285c35;
+  --hazard-placeholder-bg: #ffdfd2;
+  --hazard-placeholder-ink: #dc4d23;
+  --empty-art-w: 160px;
+  --empty-art-h: 145px;
+  --metric-icon: 43px;
+  --chart-h: 205px;
+  --chart-line: #b8c7b3;
+  --chart-label: #666;
+  --bar-organic: #69a66d;
+  --impact-art-h: 115px;
+  --impact-art-h-small: 85px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

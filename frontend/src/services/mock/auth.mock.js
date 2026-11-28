@@ -1,4 +1,5 @@
 import { createApiError } from '../api'
+import './scenario'
 
 const MOCK_MARKER = '__pilahyuk_mock__'
 const NETWORK_FAILURE_EMAIL = 'jaringan@example.com'

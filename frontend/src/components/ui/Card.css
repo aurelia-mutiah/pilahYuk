@@ -1,0 +1,7 @@
+.card {
+  padding: 25px; border: 1px solid var(--card-border); border-radius: var(--radius);
+  background: var(--card-bg); box-shadow: var(--shadow);
+}
+@media (max-width: 720px) {
+  .card { padding: 19px; }
+}

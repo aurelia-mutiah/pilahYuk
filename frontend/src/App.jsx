@@ -1,5 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import LandingPage from './pages/LandingPage'
+import DashboardPage from './pages/DashboardPage'
+import HistoryPage from './pages/HistoryPage'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
 import PlaceholderPage from './pages/PlaceholderPage'
@@ -15,7 +17,7 @@ import ProtectedRoute from './features/auth/ProtectedRoute'
 import PublicOnlyRoute from './features/auth/PublicOnlyRoute'
 
 const PUBLIC_PLACEHOLDER_ROUTES = [ROUTES.EDUKASI, ROUTES.PANDUAN, ROUTES.TENTANG]
-const IMPLEMENTED_APP_ROUTES = [ROUTES.HOME, ROUTES.PROFILE]
+const IMPLEMENTED_APP_ROUTES = [ROUTES.HOME, ROUTES.PROFILE, ROUTES.HISTORY, ROUTES.DASHBOARD]
 const APP_PLACEHOLDER_ITEMS = APP_NAV_ITEMS.filter(({ to }) => !IMPLEMENTED_APP_ROUTES.includes(to))
 
 function App() {
@@ -40,6 +42,8 @@ function App() {
                 <Route key={to} path={to} element={<PlaceholderPage title={label} />} />
               ))}
               <Route path={ROUTES.HOME} element={<HomePage />} />
+              <Route path={ROUTES.HISTORY} element={<HistoryPage />} />
+              <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
               <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
             </Route>
           </Route>
