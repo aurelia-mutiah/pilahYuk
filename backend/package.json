@@ -19,7 +19,8 @@
     "check:photostorage": "node scripts/check-photostorage.js",
     "check:ai": "node scripts/check-ai.js",
     "check:detection-db": "node scripts/check-detection-db.js",
-    "check:stats": "node scripts/check-stats.js"
+    "check:stats": "node scripts/check-stats.js",
+    "check:squads": "node scripts/check-squads.js"
   },
   "license": "ISC",
   "dependencies": {
