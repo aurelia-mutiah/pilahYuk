@@ -12,7 +12,9 @@
     "dev": "node --watch src/server.js",
     "lint": "eslint .",
     "db:migrate": "node db/migrate.js",
-    "check:labelmap": "node scripts/check-labelmap.js"
+    "db:seed": "node src/seeds/guidance.seed.js",
+    "check:labelmap": "node scripts/check-labelmap.js",
+    "check:guidance": "node scripts/check-guidance.js"
   },
   "license": "ISC",
   "dependencies": {
