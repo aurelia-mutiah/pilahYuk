@@ -32,6 +32,21 @@
 .dropzone .gallery-action { background: transparent; border: 0; box-shadow: none; text-decoration: underline; }
 .dropzone-hint { color: var(--dropzone-hint); }
 
+.camera-panel { display: grid; gap: 16px; max-width: 640px; margin: 0 auto; }
+.camera-stage {
+  position: relative; overflow: hidden; border-radius: 22px; background: var(--photo-bg);
+  aspect-ratio: 4 / 3; max-height: var(--photo-max-h);
+}
+.camera-stage[hidden] { display: none; }
+.camera-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.camera-note {
+  position: absolute; inset: 0; display: grid; place-items: center; margin: 0;
+  background: #0006; color: #fff; font-size: 14px;
+}
+.camera-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.camera-controls .btn { min-height: 44px; }
+.camera-shutter { padding: 15px 28px; font-size: 16px; }
+
 .detect-intro { display: flow-root; }
 .context-art {
   display: block; float: right; width: clamp(84px, 22%, 140px); height: 115px;
