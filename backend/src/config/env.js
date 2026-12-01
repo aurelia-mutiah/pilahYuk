@@ -1,3 +1,4 @@
+const path = require('path');
 require('dotenv').config();
 
 const invalid = [];
@@ -43,9 +44,9 @@ const env = {
   jwtSecret: required('JWT_SECRET'),
   jwtExpiresIn: str('JWT_EXPIRES_IN', '24h'),
   cookieSameSite: str('COOKIE_SAMESITE', 'lax'),
-  uploadDir: str('UPLOAD_DIR'),
+  uploadDir: path.resolve(str('UPLOAD_DIR', './uploads')),
   maxUploadMb: num('MAX_UPLOAD_MB', 5, { min: 0.1 }),
-  aiServiceUrl: str('AI_SERVICE_URL'),
+  aiServiceUrl: required('AI_SERVICE_URL').replace(/\/+$/, ''),
   aiServiceKey: str('AI_SERVICE_KEY'),
   aiTimeoutMs: num('AI_TIMEOUT_MS', 60000, { int: true, min: 1 }),
   confidenceThresholdMain: num('CONFIDENCE_THRESHOLD_MAIN', 0.7),
