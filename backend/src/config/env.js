@@ -51,6 +51,7 @@ const env = {
   aiTimeoutMs: num('AI_TIMEOUT_MS', 60000, { int: true, min: 1 }),
   confidenceThresholdMain: num('CONFIDENCE_THRESHOLD_MAIN', 0.7),
   confidenceThresholdSub: num('CONFIDENCE_THRESHOLD_SUB', 0.7),
+  aiModelVersion: str('AI_MODEL_VERSION', 'siglip-api'),
 };
 
 if (invalid.length > 0) {

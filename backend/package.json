@@ -17,7 +17,8 @@
     "check:guidance": "node scripts/check-guidance.js",
     "check:upload": "node scripts/check-upload.js",
     "check:photostorage": "node scripts/check-photostorage.js",
-    "check:ai": "node scripts/check-ai.js"
+    "check:ai": "node scripts/check-ai.js",
+    "check:detection-db": "node scripts/check-detection-db.js"
   },
   "license": "ISC",
   "dependencies": {
