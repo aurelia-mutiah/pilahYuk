@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import Icon from '../../../components/icons/Icon'
 
-function PhotoInput({ inputRef, onSelect, capture }) {
+export function PhotoInput({ inputRef, onSelect, capture }) {
   const handleChange = (event) => {
     const [file] = event.target.files
     event.target.value = ''
@@ -15,7 +15,7 @@ function PhotoInput({ inputRef, onSelect, capture }) {
   )
 }
 
-export default function UploadCard({ onSelect }) {
+export default function UploadCard({ onSelect, onOpenCamera }) {
   const cameraInput = useRef(null)
   const galleryInput = useRef(null)
 
@@ -25,8 +25,8 @@ export default function UploadCard({ onSelect }) {
       <h3>Foto sampahmu di sini</h3>
       <p>Ambil foto atau unggah gambar untuk mengetahui kategorinya.</p>
       <div className="detect-actions">
-        <button className="btn full" type="button" onClick={() => cameraInput.current.click()}>
-          <Icon name="camera" /> Foto Sampah
+        <button className="btn full" type="button" onClick={onOpenCamera ?? (() => cameraInput.current.click())}>
+          <Icon name="camera" /> Buka Kamera
         </button>
         <button className="btn light small gallery-action" type="button" onClick={() => galleryInput.current.click()}>
           <Icon name="gallery" /> Upload dari Galeri
