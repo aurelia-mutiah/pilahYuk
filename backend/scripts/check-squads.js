@@ -4,7 +4,7 @@ const crypto = require('node:crypto');
 const { pool } = require('../src/config/db');
 
 const BASE_URL = process.env.BASE_URL || 'http://localhost:5000';
-const PASSWORD = 'rahasia123';
+const PASSWORD = `Pw-${crypto.randomUUID()}`;
 const COOKIE_NAME = 'pilahyuk_token';
 
 let failed = 0;
