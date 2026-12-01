@@ -19,12 +19,98 @@
   --inorganic-ink: #795500;
   --hazard: #ee6537;
   --hazard-soft: #fff0e6;
+  --organic-badge-bg: #daf0d7;
+  --organic-badge-ink: #176d3e;
+  --hazard-badge-bg: #ffe0d5;
+  --hazard-badge-ink: #ab3718;
+  --danger-bg: #ffe1d8;
+  --danger-ink: #a72f15;
+  --spinner-track: #d4e5d2;
+  --form-error: #b62e20;
+  --field-border: #dfe5da;
+  --field-focus: #6b9e70;
+  --field-focus-ring: #cde9ce;
+  --notice-bg: #e6f1df;
+  --notice-ink: #31562b;
+  --auth-art-bg: #eff4e6;
+  --auth-art-glow: #b9d5a0;
+  --avatar-bg: #dcead2;
+  --card-soft-ink: #666d64;
+  --card-bg: #fffdf8;
+  --card-border: #e9e8df;
+  --surface: #fff;
 
   --radius: 24px;
   --shadow: 0 12px 42px #28492a0b;
   --font-head: 'Poppins', sans-serif;
   --font-body: 'DM Sans', sans-serif;
   --header-h: 80px;
+  --user-name-max: 16ch;
+  --bottom-nav-h: 68px;
+  --bottom-nav-icon: 21px;
+  --bottom-nav-bg: #fffefbf7;
+  --bottom-nav-line: #dde7d7;
+  --nav-inactive: #767676;
+  --app-glow: #e4edd9;
+  --icon-btn-font: 19px;
+
+  --warning-bg: #fff0c0;
+  --warning-ink: #744417;
+  --warning-bar: #f0ad23;
+  --dropzone-border: #a9c2a2;
+  --dropzone-bg: #f7faf1;
+  --dropzone-min-h: 320px;
+  --dropzone-icon: 85px;
+  --dropzone-hint: #6b7667;
+  --photo-bg: #e9e9e2;
+  --photo-max-h: 430px;
+  --result-photo-bg: #edf3e4;
+  --result-photo-h: 365px;
+  --detect-card-min-h: 350px;
+  --guide-ink: #344137;
+  --guide-check-size: 20px;
+
+  --history-photo-w: 88px;
+  --history-photo-h: 86px;
+  --history-placeholder-size: 76px;
+  --history-placeholder-icon: 26px;
+  --history-time: #70756c;
+  --placeholder-bg: #e7eee1;
+  --placeholder-ink: #285c35;
+  --hazard-placeholder-bg: #ffdfd2;
+  --hazard-placeholder-ink: #dc4d23;
+  --empty-art-w: 160px;
+  --empty-art-h: 145px;
+  --metric-icon: 43px;
+  --chart-h: 205px;
+  --chart-line: #b8c7b3;
+  --chart-label: #666;
+  --bar-organic: #69a66d;
+  --impact-art-h: 115px;
+  --impact-art-h-small: 85px;
+  --squad-input-h: 50px;
+  --squad-choice-min-h: 265px;
+  --squad-icon: 75px;
+  --squad-icon-gap: 20px;
+  --squad-art-w: clamp(84px, 22%, 140px);
+  --squad-art-h: calc(var(--squad-icon) + var(--squad-icon-gap));
+  --squad-art-inset: 14px;
+  --member-line: #ebede5;
+  --tab-line: #e5e9dd;
+  --rank-ink: #80662a;
+  --leader-sub: #646e64;
+  --leader-mine-bg: #e5f2d7;
+  --leader-mine-line: #b8d4a1;
+  --leader-radius: 18px;
+  --rank-art-w: 150px;
+  --rank-art-h: 100px;
+  --rank-spinner: 18px;
+  --rank-spinner-inset: 12px;
+  --rank-tabs-gap: 17px;
+  --tab-gap: 8px;
+  --tab-gap-compact: 6px;
+  --tab-pad-x: 20px;
+  --tab-pad-x-compact: 12px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -59,6 +145,12 @@ ul, ol { margin: 0; }
 .skip-link:focus { top: 12px; }
 
 @media (max-width: 720px) {
-  :root { --header-h: 67px; }
+  :root { --header-h: 67px; --result-photo-h: 270px; }
   .wrap { padding: 0 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  .btn:hover { transform: none; }
 }

@@ -49,11 +49,11 @@ export default function HeroSection() {
           <div className="hero-results">
             <div className="floating-result">
               <div className="result-top">
-                <IllustrationSlot name="bottle-hero" label="Ilustrasi: botol plastik" />
+                <IllustrationSlot name="bottle" label="Ilustrasi: botol plastik" />
                 <div>
                   <span className="float-label">Hasil Deteksi</span>
                   <strong>Botol Plastik</strong>
-                  <CategoryBadge category="inorganic" />
+                  <CategoryBadge category="Anorganik" />
                   <div className="confidence">Tingkat keyakinan <b>96%</b></div>
                   <ProgressBar value={96} label="Tingkat keyakinan" tone="inorganic" />
                 </div>

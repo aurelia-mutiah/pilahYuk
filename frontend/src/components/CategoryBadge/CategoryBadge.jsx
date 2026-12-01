@@ -1,17 +1,12 @@
 import Icon from '../icons/Icon'
+import { getCategoryInfo } from '../../utils/labels'
 import './CategoryBadge.css'
 
-const CATEGORIES = {
-  organic: { label: 'Organik', icon: 'leaf' },
-  inorganic: { label: 'Anorganik', icon: 'recycle' },
-  b3: { label: 'B3', icon: 'alert' },
-}
-
 export default function CategoryBadge({ category }) {
-  const { label, icon } = CATEGORIES[category]
+  const { label, tone, icon } = getCategoryInfo(category)
   return (
-    <span className={`category-badge ${category}`}>
-      <Icon name={icon} size="sm" /> {label}
+    <span className={`category-badge ${tone}`}>
+      {icon && <Icon name={icon} size="sm" />} {label}
     </span>
   )
 }

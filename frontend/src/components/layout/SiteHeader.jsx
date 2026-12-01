@@ -1,84 +1,95 @@
-import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Icon from '../icons/Icon'
 import AppLink from '../ui/AppLink'
 import Button from '../ui/Button'
+import logo from '../../assets/brand/logo.svg'
+import useAuth from '../../hooks/useAuth'
+import useMobileMenu from '../../hooks/useMobileMenu'
 import useScrolled from '../../hooks/useScrolled'
 import { NAV_ITEMS, ROUTES } from '../../constants/routes'
 import './SiteHeader.css'
 
 export default function SiteHeader() {
-  const [open, setOpen] = useState(false)
+  const { open, close, toggle, navRef, menuBtnRef } = useMobileMenu()
   const scrolled = useScrolled()
-  const navRef = useRef(null)
-  const menuBtnRef = useRef(null)
-  const close = () => setOpen(false)
+  const { user, status, logout } = useAuth()
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
 
-  useEffect(() => {
-    if (!open) return undefined
+  async function handleLogout() {
+    close()
+    await logout()
+    navigate(ROUTES.LOGIN)
+  }
 
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setOpen(false)
-        menuBtnRef.current?.focus()
-      }
-    }
-    const onClick = (e) => {
-      if (!navRef.current?.contains(e.target) && !menuBtnRef.current?.contains(e.target)) {
-        setOpen(false)
-      }
-    }
-    document.addEventListener('keydown', onKeyDown)
-    document.addEventListener('click', onClick)
-    return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      document.removeEventListener('click', onClick)
-    }
-  }, [open])
+  function handleNavClick(href) {
+    close()
+    // Link ke rute yang sama tidak menggulir; Beranda di landing harus kembali ke atas.
+    if (href === ROUTES.LANDING && pathname === ROUTES.LANDING) window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 721px)')
-    const onChange = (e) => { if (e.matches) setOpen(false) }
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
+  // Selama sesi dipulihkan, slot dikosongkan agar Masuk/Daftar tidak berkedip.
+  function renderAuth(mobile) {
+    if (status === 'loading') return null
+    const small = mobile ? undefined : 'small'
+    const slot = mobile ? undefined : 'auth-desktop'
+
+    if (status === 'authenticated') {
+      return (
+        <>
+          <span className={mobile ? 'user-name nav-user' : 'user-name auth-desktop'}>{user.name}</span>
+          <Button size={small} className={slot} href={ROUTES.HOME} onClick={close}>Buka aplikasi</Button>
+          <button
+            className={`btn light${mobile ? '' : ' small auth-desktop'}`}
+            type="button"
+            onClick={handleLogout}
+          >
+            Keluar
+          </button>
+        </>
+      )
+    }
+
+    return (
+      <>
+        <Button variant="light" size={small} className={slot} href={ROUTES.LOGIN} onClick={close}>Masuk</Button>
+        <Button size={small} className={slot} href={ROUTES.REGISTER} onClick={close}>Daftar</Button>
+      </>
+    )
+  }
 
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} id="top">
       <div className="header-inner">
-        <a href="#top" className="brand" aria-label="PilahYuk, ke awal halaman">
-          <svg className="brand-leaf" viewBox="0 0 32 38" aria-hidden="true">
-            <path d="M16 2C6 9 3 18 7 27c2 4 5 6 9 7z" fill="#b3cb61" />
-            <path d="M16 2c10 7 13 16 9 25-2 4-5 6-9 7z" fill="#165031" />
-            <path d="M16 12v26" stroke="#dcebad" strokeWidth="1.6" strokeLinecap="round" />
-          </svg>
+        <Link to={ROUTES.LANDING} className="brand" aria-label="PilahYuk, ke beranda" onClick={() => handleNavClick(ROUTES.LANDING)}>
+          <img className="brand-mark" src={logo} alt="" aria-hidden="true" width="33" height="36" />
           PilahYuk
-        </a>
+        </Link>
 
         <nav className={`nav${open ? ' open' : ''}`} id="site-nav" aria-label="Navigasi utama" ref={navRef}>
-          {NAV_ITEMS.map((item) => (
-            <AppLink
-              key={item.label}
-              href={item.href}
-              className={item.active ? 'active' : undefined}
-              aria-current={item.active ? 'page' : undefined}
-              onClick={close}
-            >
-              {item.label}
-            </AppLink>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const active = item.href === pathname
+            return (
+              <AppLink
+                key={item.label}
+                href={item.href}
+                className={active ? 'active' : undefined}
+                aria-current={active ? 'page' : undefined}
+                onClick={() => handleNavClick(item.href)}
+              >
+                {item.label}
+              </AppLink>
+            )
+          })}
 
-          <div className="nav-auth">
-            <Button variant="light" href={ROUTES.LOGIN} onClick={close}>Masuk</Button>
-            <Button href={ROUTES.REGISTER} onClick={close}>Daftar</Button>
-          </div>
+          <div className="nav-auth">{renderAuth(true)}</div>
         </nav>
 
         <div className="header-right">
           <AppLink className="icon-btn search-toggle" href={ROUTES.EDUKASI} aria-label="Cari panduan dan edukasi">
             <Icon name="search" />
           </AppLink>
-          <Button variant="light" size="small" className="auth-desktop" href={ROUTES.LOGIN}>Masuk</Button>
-          <Button size="small" className="auth-desktop" href={ROUTES.REGISTER}>Daftar</Button>
+          {renderAuth(false)}
           <button
             className="icon-btn mobile-menu"
             type="button"
@@ -86,7 +97,7 @@ export default function SiteHeader() {
             aria-label={open ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={open}
             aria-controls="site-nav"
-            onClick={() => setOpen((v) => !v)}
+            onClick={toggle}
           >
             <Icon name={open ? 'close' : 'menu'} />
           </button>

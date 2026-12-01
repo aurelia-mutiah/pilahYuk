@@ -1,0 +1,9 @@
+.sub-category-tag {
+  display: inline-flex; align-items: center;
+  padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+}
+.sub-category-tag.organic   { background: var(--organic-soft); color: var(--organic-badge-ink); }
+.sub-category-tag.inorganic { background: var(--inorganic-soft); color: var(--inorganic-ink); }
+.sub-category-tag.b3        { background: var(--hazard-soft); color: var(--hazard-badge-ink); }
+.sub-category-tag.unknown   { background: var(--mint2); color: var(--muted); }
+.sub-category-tag.dimmed    { opacity: .6; }

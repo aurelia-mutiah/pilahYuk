@@ -1,8 +1,8 @@
 import './ui.css'
 
 const IMAGES = Object.fromEntries(
-  Object.entries(import.meta.glob('../../assets/illustrations/*.png', { eager: true, import: 'default' }))
-    .map(([path, url]) => [path.split('/').pop().replace('.png', ''), url]),
+  Object.entries(import.meta.glob('../../assets/illustrations/*.webp', { eager: true, import: 'default' }))
+    .map(([path, url]) => [path.split('/').pop().replace('.webp', ''), url]),
 )
 
 export default function IllustrationSlot({ name, label, src = IMAGES[name] }) {
