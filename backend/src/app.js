@@ -9,6 +9,7 @@ const authRoutes = require('./routes/auth.routes');
 const detectionRoutes = require('./routes/detection.routes');
 const userRoutes = require('./routes/user.routes');
 const squadRoutes = require('./routes/squad.routes');
+const leaderboardRoutes = require('./routes/leaderboard.routes');
 const { notFound, errorHandler } = require('./middlewares/errorHandler');
 
 const app = express();
@@ -27,6 +28,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/detections', detectionRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/squads', squadRoutes);
+app.use('/api/leaderboard', leaderboardRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
