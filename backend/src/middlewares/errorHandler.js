@@ -6,8 +6,9 @@ const notFound = (req, res) => {
 
 // eslint-disable-next-line no-unused-vars
 const errorHandler = (err, req, res, next) => {
-  // Log hanya field aman; jangan log objek error utuh.
-  console.error('Error:', err && err.name, err && err.message, err && err.code);
+  // Log hanya field aman; pesan error non-AppError (mis. pg/jaringan) bisa memuat host/detail.
+  const safeMessage = err instanceof AppError ? err.message : '';
+  console.error('Error:', err && err.name, safeMessage, err && err.code);
 
   if (err instanceof AppError) {
     return res.status(err.status).json({ message: err.message, code: err.code });

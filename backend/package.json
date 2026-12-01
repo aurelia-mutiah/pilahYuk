@@ -21,7 +21,8 @@
     "check:detection-db": "node scripts/check-detection-db.js",
     "check:stats": "node scripts/check-stats.js",
     "check:squads": "node scripts/check-squads.js",
-    "check:leaderboard": "node scripts/check-leaderboard.js"
+    "check:leaderboard": "node scripts/check-leaderboard.js",
+    "check:security": "node scripts/check-security.js"
   },
   "license": "ISC",
   "dependencies": {
