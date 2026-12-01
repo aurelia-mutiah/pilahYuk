@@ -10,14 +10,31 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "db:migrate": "node db/migrate.js",
+    "db:seed": "node src/seeds/guidance.seed.js",
+    "check:labelmap": "node scripts/check-labelmap.js",
+    "check:guidance": "node scripts/check-guidance.js",
+    "check:upload": "node scripts/check-upload.js",
+    "check:photostorage": "node scripts/check-photostorage.js",
+    "check:ai": "node scripts/check-ai.js",
+    "check:detection-db": "node scripts/check-detection-db.js",
+    "check:stats": "node scripts/check-stats.js",
+    "check:squads": "node scripts/check-squads.js",
+    "check:leaderboard": "node scripts/check-leaderboard.js",
+    "check:security": "node scripts/check-security.js"
   },
   "license": "ISC",
   "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.5",
     "express": "^5.2.1",
-    "helmet": "^8.3.0"
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
