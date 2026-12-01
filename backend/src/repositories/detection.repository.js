@@ -54,4 +54,61 @@ const findPhotoPathByIdAndUser = async (id, userId) => {
   return rows[0] ? rows[0].photo_path : null;
 };
 
-module.exports = { insertDetection, findPhotoPathByIdAndUser };
+const findHistoryByUser = async (userId, limit, offset) => {
+  const { rows } = await db.query(
+    `SELECT id, category, confidence, is_low_confidence,
+            sub_category, sub_confidence, is_sub_low_confidence, created_at
+       FROM detections
+      WHERE user_id = $1
+      ORDER BY created_at DESC, id DESC
+      LIMIT $2 OFFSET $3`,
+    [userId, limit, offset],
+  );
+  return rows;
+};
+
+const countByUser = async (userId) => {
+  const { rows } = await db.query(
+    'SELECT count(*)::int AS total FROM detections WHERE user_id = $1',
+    [userId],
+  );
+  return rows[0].total;
+};
+
+const countsByCategoryAndSub = async (userId) => {
+  const { rows } = await db.query(
+    `SELECT category, sub_category, count(*)::int AS total
+       FROM detections
+      WHERE user_id = $1
+      GROUP BY category, sub_category`,
+    [userId],
+  );
+  return rows;
+};
+
+// 12 minggu terbaru (zona Asia/Jakarta), dikembalikan terurut naik.
+const weeklyTrendByUser = async (userId, weeks = 12) => {
+  const { rows } = await db.query(
+    `SELECT period, total FROM (
+       SELECT to_char(date_trunc('week', created_at AT TIME ZONE 'Asia/Jakarta'), 'IYYY-"W"IW') AS period,
+              count(*)::int AS total
+         FROM detections
+        WHERE user_id = $1
+        GROUP BY 1
+        ORDER BY 1 DESC
+        LIMIT $2
+     ) recent
+     ORDER BY period ASC`,
+    [userId, weeks],
+  );
+  return rows;
+};
+
+module.exports = {
+  insertDetection,
+  findPhotoPathByIdAndUser,
+  findHistoryByUser,
+  countByUser,
+  countsByCategoryAndSub,
+  weeklyTrendByUser,
+};
