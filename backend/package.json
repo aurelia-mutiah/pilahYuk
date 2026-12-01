@@ -20,7 +20,8 @@
     "check:ai": "node scripts/check-ai.js",
     "check:detection-db": "node scripts/check-detection-db.js",
     "check:stats": "node scripts/check-stats.js",
-    "check:squads": "node scripts/check-squads.js"
+    "check:squads": "node scripts/check-squads.js",
+    "check:leaderboard": "node scripts/check-leaderboard.js"
   },
   "license": "ISC",
   "dependencies": {
