@@ -14,7 +14,10 @@
     "db:migrate": "node db/migrate.js",
     "db:seed": "node src/seeds/guidance.seed.js",
     "check:labelmap": "node scripts/check-labelmap.js",
-    "check:guidance": "node scripts/check-guidance.js"
+    "check:guidance": "node scripts/check-guidance.js",
+    "check:upload": "node scripts/check-upload.js",
+    "check:photostorage": "node scripts/check-photostorage.js",
+    "check:ai": "node scripts/check-ai.js"
   },
   "license": "ISC",
   "dependencies": {
@@ -25,6 +28,7 @@
     "express": "^5.2.1",
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
     "pg": "^8.23.1"
   },
   "devDependencies": {
