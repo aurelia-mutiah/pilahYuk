@@ -14,6 +14,7 @@ const { notFound, errorHandler } = require('./middlewares/errorHandler');
 
 const app = express();
 
+app.disable('x-powered-by');
 app.set('trust proxy', 1);
 app.use(helmet());
 // credentials: true disiapkan untuk cookie sesi httpOnly yang akan dibuat nanti.

@@ -54,6 +54,10 @@ const env = {
   aiModelVersion: str('AI_MODEL_VERSION', 'siglip-api'),
 };
 
+if (!['lax', 'strict', 'none'].includes(env.cookieSameSite.toLowerCase())) {
+  invalid.push('COOKIE_SAMESITE (harus lax, strict, atau none)');
+}
+
 if (invalid.length > 0) {
   console.error(
     `Konfigurasi environment tidak valid. Periksa variabel: ${invalid.join(', ')}`,
