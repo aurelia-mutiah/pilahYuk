@@ -1,9 +1,11 @@
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
+const cookieParser = require('cookie-parser');
 
 const { env } = require('./config/env');
 const healthRoutes = require('./routes/health.routes');
+const authRoutes = require('./routes/auth.routes');
 const { notFound, errorHandler } = require('./middlewares/errorHandler');
 
 const app = express();
@@ -15,8 +17,10 @@ if (env.corsOrigin) {
   app.use(cors({ origin: env.corsOrigin, credentials: true }));
 }
 app.use(express.json());
+app.use(cookieParser());
 
 app.use('/api', healthRoutes);
+app.use('/api/auth', authRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

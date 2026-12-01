@@ -40,7 +40,7 @@ const env = {
   databaseUrl: required('DATABASE_URL'),
   dbSsl: bool('DB_SSL', true),
   dbPoolMax: num('DB_POOL_MAX', 5, { int: true, min: 1 }),
-  jwtSecret: str('JWT_SECRET'),
+  jwtSecret: required('JWT_SECRET'),
   jwtExpiresIn: str('JWT_EXPIRES_IN', '24h'),
   cookieSameSite: str('COOKIE_SAMESITE', 'lax'),
   uploadDir: str('UPLOAD_DIR'),
