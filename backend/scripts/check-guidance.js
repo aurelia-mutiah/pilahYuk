@@ -36,7 +36,22 @@ const main = async () => {
   await check(
     'Organik + Sisa_Makanan',
     { category: 'Organik', subCategory: 'Sisa_Makanan', isSubLowConfidence: false },
-    (r) => r.isHazardWarning === false,
+    (r) => r.isHazardWarning === false && r.title === 'Sisa Makanan & Limbah Organik',
+  );
+  await check(
+    'Anorganik + Kaca_Logam',
+    { category: 'Anorganik', subCategory: 'Kaca_Logam', isSubLowConfidence: false },
+    (r) => r.isHazardWarning === false && r.title === 'Kaca & Logam',
+  );
+  await check(
+    'B3 + Elektronik',
+    { category: 'B3', subCategory: 'Elektronik', isSubLowConfidence: false },
+    (r) => r.isHazardWarning === true && r.title === 'Elektronik (E-waste)',
+  );
+  await check(
+    'B3 + B3_Lainnya',
+    { category: 'B3', subCategory: 'B3_Lainnya', isSubLowConfidence: false },
+    (r) => r.isHazardWarning === true && r.title === 'Limbah B3 Lainnya',
   );
   await check(
     'Anorganik + Tekstil',
@@ -46,9 +61,9 @@ const main = async () => {
 
   try {
     const { rows } = await pool.query('SELECT count(*)::int AS n FROM guidance_content');
-    report(rows[0].n === 11, 'jumlah baris guidance_content = 11', `ditemukan ${rows[0].n}`);
+    report(rows[0].n === 15, 'jumlah baris guidance_content = 15', `ditemukan ${rows[0].n}`);
   } catch (e) {
-    report(false, 'jumlah baris guidance_content = 11', `error: ${e.code || e.name}`);
+    report(false, 'jumlah baris guidance_content = 15', `error: ${e.code || e.name}`);
   }
 };
 

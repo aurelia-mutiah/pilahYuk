@@ -5,14 +5,18 @@ export const CATEGORIES = {
 }
 
 export const SUB_CATEGORIES = {
-  Tekstil: { label: 'Tekstil', category: 'Anorganik' },
+  Anorganik_Lainnya: { label: 'Anorganik Lainnya', category: 'Anorganik' },
+  Kaca_Logam: { label: 'Kaca & Logam', category: 'Anorganik' },
   Kertas_Karton: { label: 'Kertas & Karton', category: 'Anorganik' },
   Plastik_Kemasan: { label: 'Plastik Kemasan', category: 'Anorganik' },
-  Limbah_Biologis: { label: 'Limbah Biologis', category: 'Organik' },
+  Tekstil: { label: 'Tekstil', category: 'Anorganik' },
+  Residu_Organik: { label: 'Residu Organik', category: 'Organik' },
   Sisa_Makanan: { label: 'Sisa Makanan', category: 'Organik' },
+  Aerosol: { label: 'Aerosol', category: 'B3' },
   Baterai: { label: 'Baterai', category: 'B3' },
+  Elektronik: { label: 'Elektronik', category: 'B3' },
   Medis_Farmasi: { label: 'Medis & Farmasi', category: 'B3' },
-  Aerosol_Elektronik: { label: 'Aerosol & Elektronik', category: 'B3' },
+  B3_Lainnya: { label: 'B3 Lainnya', category: 'B3' },
 }
 
 const toReadable = (value) => String(value ?? '').replaceAll('_', ' ')

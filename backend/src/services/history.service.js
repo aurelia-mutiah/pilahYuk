@@ -66,9 +66,7 @@ const getStats = async (userId) => {
       totalBySubCategory[row.sub_category] = (totalBySubCategory[row.sub_category] || 0) + total;
     }
     if (row.category === 'Anorganik') {
-      const weight = row.sub_category
-        ? WEIGHT_KG_BY_SUB_CATEGORY[row.sub_category] ?? 0
-        : DEFAULT_ANORGANIK;
+      const weight = WEIGHT_KG_BY_SUB_CATEGORY[row.sub_category] ?? DEFAULT_ANORGANIK;
       recyclableKg += total * weight;
     }
   });

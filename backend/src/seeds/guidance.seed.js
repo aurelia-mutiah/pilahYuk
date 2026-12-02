@@ -2,6 +2,8 @@ const { pool, withTransaction } = require('../config/db');
 
 // DRAF, wajib dikurasi tim sebelum demo (backend/SDD.md Lampiran A).
 // Terutama B3 dan medis: periksa kebenaran praktik dan sesuaikan dengan fasilitas setempat.
+// Teks baru taksonomi v3b (Sisa_Makanan gabungan, Kaca_Logam, Anorganik_Lainnya, Residu_Organik,
+// Aerosol, Elektronik, B3_Lainnya) juga DRAF, wajib dikurasi tim.
 const GUIDANCE = [
   // Panduan kategori (fallback, sub_category null)
   {
@@ -47,6 +49,22 @@ const GUIDANCE = [
   },
   {
     category: 'Anorganik',
+    subCategory: 'Kaca_Logam',
+    title: 'Kaca & Logam',
+    instructions:
+      'Bilas dan keringkan. Bungkus pecahan kaca tebal sebelum dibuang; kaleng/logam disetor ke bank sampah.',
+    isHazardWarning: false,
+  },
+  {
+    category: 'Anorganik',
+    subCategory: 'Anorganik_Lainnya',
+    title: 'Anorganik Lainnya',
+    instructions:
+      'Pilah semampunya, bersihkan dan keringkan. Tanyakan ke bank sampah setempat bila ragu.',
+    isHazardWarning: false,
+  },
+  {
+    category: 'Anorganik',
     subCategory: 'Tekstil',
     title: 'Tekstil / Pakaian',
     instructions:
@@ -55,17 +73,18 @@ const GUIDANCE = [
   },
   {
     category: 'Organik',
-    subCategory: 'Limbah_Biologis',
-    title: 'Limbah Biologis (daun, ranting, dsb.)',
-    instructions: 'Kumpulkan untuk kompos atau biopori. Potong kecil agar cepat terurai.',
+    subCategory: 'Residu_Organik',
+    title: 'Residu Organik',
+    instructions:
+      'Sisa yang sulit dikomposkan (tulang besar, cangkang keras, minyak) dibuang ke wadah organik/residu. Pisahkan dari kemasan.',
     isHazardWarning: false,
   },
   {
     category: 'Organik',
     subCategory: 'Sisa_Makanan',
-    title: 'Sisa Makanan',
+    title: 'Sisa Makanan & Limbah Organik',
     instructions:
-      'Tiriskan cairan, pisahkan dari kemasan, olah menjadi kompos/pakan maggot, atau buang ke wadah organik.',
+      'Berlaku untuk sisa makanan dan daun/ranting. Tiriskan cairan, pisahkan dari kemasan, lalu olah menjadi kompos, biopori, atau pakan maggot. Potong kecil agar cepat terurai.',
     isHazardWarning: false,
   },
   {
@@ -86,10 +105,26 @@ const GUIDANCE = [
   },
   {
     category: 'B3',
-    subCategory: 'Aerosol_Elektronik',
-    title: 'Kaleng Aerosol & Elektronik',
+    subCategory: 'Aerosol',
+    title: 'Kaleng Aerosol',
     instructions:
-      'Jangan ditusuk atau dibakar. Habiskan/kosongkan sesuai petunjuk kemasan, serahkan aerosol dan perangkat elektronik (e-waste) ke titik pengumpulan resmi.',
+      'Jangan ditusuk, dibakar, atau dipanaskan. Habiskan isi sesuai petunjuk kemasan, lalu serahkan ke titik kumpul limbah B3.',
+    isHazardWarning: true,
+  },
+  {
+    category: 'B3',
+    subCategory: 'Elektronik',
+    title: 'Elektronik (E-waste)',
+    instructions:
+      'Jangan dibongkar atau dibakar. Lepas baterai bila bisa, lalu serahkan ke titik kumpul e-waste resmi.',
+    isHazardWarning: true,
+  },
+  {
+    category: 'B3',
+    subCategory: 'B3_Lainnya',
+    title: 'Limbah B3 Lainnya',
+    instructions:
+      'Jangan dibuang ke tempat sampah biasa atau saluran air. Simpan tertutup dan terpisah, lalu serahkan ke fasilitas/pengumpul B3 resmi.',
     isHazardWarning: true,
   },
 ];
