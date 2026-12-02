@@ -6,8 +6,8 @@ const FULL = {
   totalByCategory: { Organik: 12, Anorganik: 30, B3: 4 },
   totalBySubCategory: {
     Plastik_Kemasan: 14, Kertas_Karton: 10, Tekstil: 6,
-    Sisa_Makanan: 8, Limbah_Biologis: 4,
-    Baterai: 2, Medis_Farmasi: 1, Aerosol_Elektronik: 1,
+    Sisa_Makanan: 8, Residu_Organik: 4,
+    Baterai: 2, Medis_Farmasi: 1, Elektronik: 1,
   },
   trend: [
     { period: '2026-W41', total: 3 },

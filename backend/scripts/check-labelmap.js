@@ -27,9 +27,9 @@ const expectBad = (name, main, sub) => {
 };
 
 const valid = [
-  ['Recylable', 'Anorganik', ['Tekstil', 'Kertas_Karton', 'Plastik_Kemasan']],
-  ['Organik', 'Organik', ['Limbah_Biologis', 'Sisa_Makanan']],
-  ['B3', 'B3', ['Baterai', 'Medis_Farmasi', 'Aerosol_Elektronik']],
+  ['Recylable', 'Anorganik', ['Anorganik_Lainnya', 'Kaca_Logam', 'Kertas_Karton', 'Plastik_Kemasan', 'Tekstil']],
+  ['Organik', 'Organik', ['Residu_Organik', 'Sisa_Makanan']],
+  ['B3', 'B3', ['Aerosol', 'Baterai', 'Elektronik', 'Medis_Farmasi', 'B3_Lainnya']],
 ];
 for (const [main, category, subs] of valid) {
   for (const sub of subs) {
@@ -41,6 +41,10 @@ expectOk('sub undefined', 'B3', undefined, { category: 'B3', subCategory: null }
 
 expectBad('B3 + Tekstil', 'B3', 'Tekstil');
 expectBad('Organik + Baterai', 'Organik', 'Baterai');
+expectBad('sub lama Limbah_Biologis', 'Organik', 'Limbah_Biologis');
+expectBad('sub lama Aerosol_Elektronik', 'B3', 'Aerosol_Elektronik');
+expectBad('Residu_Organik di bawah B3', 'B3', 'Residu_Organik');
+expectBad('Aerosol di bawah Organik', 'Organik', 'Aerosol');
 expectBad('mainLabel tak dikenal "Foo"', 'Foo', null);
 expectBad('mainLabel kosong', '', null);
 expectBad('mainLabel bukan string', 123, null);

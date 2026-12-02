@@ -1,20 +1,27 @@
 const { AppError } = require('./AppError');
 
-// Satu-satunya tempat pemetaan label model AI -> taksonomi PRD §7.2.
+// Satu-satunya tempat pemetaan label model AI -> taksonomi PRD §7.2
+// (sub-label mengikuti taksonomi v3b dari AI).
 // "Recylable" (salah eja) ditulis persis seperti keluaran model; jangan diperbaiki.
 // Label model tidak pernah dikirim ke klien.
 const LABEL_MAP = Object.freeze({
   Recylable: Object.freeze({
     category: 'Anorganik',
-    subCategories: Object.freeze(['Tekstil', 'Kertas_Karton', 'Plastik_Kemasan']),
+    subCategories: Object.freeze([
+      'Anorganik_Lainnya',
+      'Kaca_Logam',
+      'Kertas_Karton',
+      'Plastik_Kemasan',
+      'Tekstil',
+    ]),
   }),
   Organik: Object.freeze({
     category: 'Organik',
-    subCategories: Object.freeze(['Limbah_Biologis', 'Sisa_Makanan']),
+    subCategories: Object.freeze(['Residu_Organik', 'Sisa_Makanan']),
   }),
   B3: Object.freeze({
     category: 'B3',
-    subCategories: Object.freeze(['Baterai', 'Medis_Farmasi', 'Aerosol_Elektronik']),
+    subCategories: Object.freeze(['Aerosol', 'Baterai', 'Elektronik', 'Medis_Farmasi', 'B3_Lainnya']),
   }),
 });
 
