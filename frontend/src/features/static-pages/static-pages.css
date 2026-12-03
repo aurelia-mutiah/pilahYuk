@@ -27,3 +27,7 @@
   .about-art { display: none; }
 }
 .guide-title { font-size: 19px; line-height: normal; }
+
+@media (max-width: 640px) {
+  .guide-title { font-size: 17px; }
+}

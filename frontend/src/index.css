@@ -122,6 +122,8 @@ body {
   font-family: var(--font-body);
   font-size: 15px;
 }
+img, svg, video { max-width: 100%; }
+body { overflow-x: clip; }
 button, input { font: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
@@ -147,6 +149,10 @@ ul, ol { margin: 0; }
 @media (max-width: 720px) {
   :root { --header-h: 67px; --result-photo-h: 270px; }
   .wrap { padding: 0 18px; }
+}
+
+@media (max-width: 640px) {
+  h3 { font-size: 17px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
