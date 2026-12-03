@@ -8,7 +8,7 @@
   }
   .bottom-nav a {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    font-size: 10px; color: var(--nav-inactive);
+    font-size: 11px; color: var(--nav-inactive);
   }
   .bottom-nav .ic { width: var(--bottom-nav-icon); height: var(--bottom-nav-icon); }
   .bottom-nav a.active { color: var(--green); font-weight: 800; }

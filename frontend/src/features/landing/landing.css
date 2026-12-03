@@ -37,19 +37,17 @@
   background: var(--photo-glow);
 }
 .photo-card .illus-slot { border-radius: 27px; border: 0; font-size: 12px; align-content: start; padding-top: 18px; }
-.photo-corner { position: absolute; inset: 21% 14.6% 21.5%; border: 2px dashed #fff; border-radius: 16px; pointer-events: none; }
-.camera-bubble {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: 57px; height: 57px; display: grid; place-items: center;
-  background: #fff; border-radius: 50%; color: var(--green); font-size: 27px;
-  box-shadow: 0 6px 18px #0002; transition: transform .15s;
+.hero-mock { min-width: 0; cursor: default; user-select: none; }
+
+/* Bingkai jendela bidik: murni dekoratif */
+.vf-corner {
+  position: absolute; width: 28px; height: 28px; pointer-events: none;
+  border: 0 solid var(--green3);
 }
-.camera-bubble:hover { transform: translate(-50%, -50%) scale(1.06); }
-.photo-caption {
-  position: absolute; left: 9px; right: 9px; bottom: 9px; padding: 14px;
-  text-align: center; font-size: 13px; line-height: 1.5; color: #fff;
-  background: #1019149e; border: 1px solid #ffffff70; border-radius: 20px;
-}
+.vf-corner.tl { top: 20%; left: 16%; border-top-width: 4px; border-left-width: 4px; border-top-left-radius: 9px; }
+.vf-corner.tr { top: 20%; right: 16%; border-top-width: 4px; border-right-width: 4px; border-top-right-radius: 9px; }
+.vf-corner.bl { bottom: 20%; left: 16%; border-bottom-width: 4px; border-left-width: 4px; border-bottom-left-radius: 9px; }
+.vf-corner.br { bottom: 20%; right: 16%; border-bottom-width: 4px; border-right-width: 4px; border-bottom-right-radius: 9px; }
 
 .hero-results { width: 48%; align-self: center; display: grid; gap: 15px; }
 .floating-result, .floating-guide {
@@ -62,9 +60,8 @@
 .result-top { display: flex; gap: 14px; }
 .result-top .illus-slot { width: 95px; height: 106px; flex: none; }
 .result-top .illus-slot.has-image { background: var(--result-thumb-bg); border-radius: 16px; }
-.float-label { font-size: 12px; color: #666; }
 .floating-result strong { display: block; font: 700 18px var(--font-head); }
-.confidence { font-size: 12px; margin-top: 6px; }
+.result-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .photo-card      { animation: float-p 6s ease-in-out infinite; }
@@ -148,9 +145,9 @@
 @media (max-width: 720px) {
   .landing-hero { padding: 28px 0; }
   .hero-grid { grid-template-columns: 1fr; gap: 16px; }
-  .hero-copy h1 { font-size: clamp(32px, 9vw, 46px); margin: 16px 0; }
-  .hero-copy p { font-size: 13px; }
-  .hero-copy .trust { margin-top: 14px; }
+  .hero-copy h1 { font-size: clamp(2rem, 8.5vw, 2.5rem); margin: 16px 0; }
+  .hero-copy p { font-size: 14px; }
+  .hero-copy .trust { margin-top: 20%; }
   .hero-art { width: 100%; max-width: 500px; min-height: 355px; margin: 0 auto; }
   .photo-card { width: 54%; height: 330px; }
   .hero-results { width: 45%; }
@@ -168,4 +165,31 @@
   .categories .intro, .quick-grid .intro { grid-column: auto; }
   .category-card { min-height: 220px; }
   .quick-grid { gap: 8px; }
+}
+
+@media (max-width: 640px) {
+  .intro h2 { font-size: clamp(1.375rem, 6vw, 1.625rem); }
+  .intro p, .feature-card p, .step p, .category-card p { font-size: 14px; }
+  .feature-card h2, .step h3 { font-size: 15px; }
+  .quick-card h3 { font-size: 13px; }
+  .quick-card p, .tag, .trust, .floating-guide { font-size: 12px; }
+  .floating-result strong { font-size: 13px; }
+  .result-tags { gap: 4px; }
+}
+
+@media (max-width: 900px) {
+  .steps { grid-template-columns: 1fr; }
+}
+
+/* HP sempit: mockup hero ditumpuk agar tidak berdesakan */
+@media (max-width: 480px) {
+  .cta-row .btn { flex: 1 1 100%; }
+  .hero-art { flex-direction: column; min-height: 0; gap: 18px; padding: 8px 0 4px; }
+  .photo-card { width: min(72%, 260px); height: min(88vw, 320px); }
+  .hero-results { width: 100%; max-width: 340px; }
+  .floating-result { padding: 14px; }
+  .result-top .illus-slot { width: 64px; height: 76px; }
+  .floating-result strong { font-size: 15px; }
+  .floating-guide { padding: 14px; font-size: 13px; }
+  .floating-guide ul { line-height: 1.6; }
 }

@@ -24,7 +24,6 @@ const PATHS = {
   copy: (<><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></>),
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   plus: <path d="M12 5v14M5 12h14" />,
-  diamond: <path d="M12 3l8 9-8 9-8-9z" fill="currentColor" stroke="none" />,
 }
 
 export default function Icon({ name, size, className = '' }) {

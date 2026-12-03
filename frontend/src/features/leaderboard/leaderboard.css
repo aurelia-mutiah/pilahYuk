@@ -33,6 +33,9 @@
 @media (max-width: 720px) {
   .leader-row { grid-template-columns: 32px 1fr auto; gap: 8px; padding: 10px; font-size: 12px; }
 }
+@media (max-width: 720px) {
+  .rank-tabs button { min-height: 44px; }
+}
 @media (max-width: 480px) {
   .rank-tabs { gap: var(--tab-gap-compact); }
   .rank-tabs button { padding-inline: var(--tab-pad-x-compact); }

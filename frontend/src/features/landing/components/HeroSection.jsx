@@ -1,10 +1,9 @@
 import Icon from '../../../components/icons/Icon'
 import Button from '../../../components/ui/Button'
-import AppLink from '../../../components/ui/AppLink'
 import Pill from '../../../components/ui/Pill'
-import ProgressBar from '../../../components/ui/ProgressBar'
 import IllustrationSlot from '../../../components/ui/IllustrationSlot'
 import CategoryBadge from '../../../components/CategoryBadge/CategoryBadge'
+import SubCategoryTag from '../../../components/SubCategoryTag/SubCategoryTag'
 import { ROUTES } from '../../../constants/routes'
 import { DISPOSAL_GUIDE } from '../data/landing.data'
 
@@ -36,35 +35,36 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="hero-art">
-          <div className="photo-card">
-            <IllustrationSlot name="bottle-hero" label="Ilustrasi: botol plastik yang akan dideteksi" />
-            <div className="photo-corner" aria-hidden="true" />
-            <AppLink className="camera-bubble" href={ROUTES.HOME} aria-label="Mulai deteksi dari foto">
-              <Icon name="camera" />
-            </AppLink>
-            <div className="photo-caption">Unggah Foto Sampah<br />atau seret ke sini</div>
-          </div>
-
-          <div className="hero-results">
-            <div className="floating-result">
-              <div className="result-top">
-                <IllustrationSlot name="bottle" label="Ilustrasi: botol plastik" />
-                <div>
-                  <span className="float-label">Hasil Deteksi</span>
-                  <strong>Botol Plastik</strong>
-                  <CategoryBadge category="Anorganik" />
-                  <div className="confidence">Tingkat keyakinan <b>96%</b></div>
-                  <ProgressBar value={96} label="Tingkat keyakinan" tone="inorganic" />
-                </div>
-              </div>
+        <div className="hero-mock">
+          <div className="hero-art" aria-hidden="true">
+            <div className="photo-card">
+              <IllustrationSlot name="bottle-hero" label="" />
+              <span className="vf-corner tl" />
+              <span className="vf-corner tr" />
+              <span className="vf-corner bl" />
+              <span className="vf-corner br" />
             </div>
 
-            <div className="floating-guide">
-              <strong><Icon name="recycle" size="sm" /> Panduan Pembuangan</strong>
-              <ul>
-                {DISPOSAL_GUIDE.map((item) => <li key={item}>{item}</li>)}
-              </ul>
+            <div className="hero-results">
+              <div className="floating-result">
+                <div className="result-top">
+                  <IllustrationSlot name="bottle" label="" />
+                  <div>
+                    <strong>Botol Plastik</strong>
+                    <div className="result-tags">
+                      <CategoryBadge category="Anorganik" />
+                      <SubCategoryTag subCategory="Plastik_Kemasan" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="floating-guide">
+                <strong><Icon name="recycle" size="sm" /> Panduan Pembuangan</strong>
+                <ul>
+                  {DISPOSAL_GUIDE.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </div>
             </div>
           </div>
         </div>

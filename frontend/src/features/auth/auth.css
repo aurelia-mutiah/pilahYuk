@@ -72,7 +72,7 @@
 
 @media (max-width: 720px) {
   .profile-head { align-items: start; flex-direction: column; }
-  .profile-head h1 { font-size: 29px; }
+  .profile-head h1 { font-size: 26px; }
   .profile-layout { grid-template-columns: 1fr; }
   .profile-card { padding: 19px; }
 }

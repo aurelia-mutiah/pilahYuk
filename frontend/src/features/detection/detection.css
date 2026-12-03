@@ -94,7 +94,7 @@
 }
 
 @media (max-width: 720px) {
-  .detect-head h1 { font-size: 29px; }
+  .detect-head h1 { font-size: 26px; }
   .detect-layout, .result-layout { grid-template-columns: 1fr; }
   .detect-card { padding: 19px; }
   .idle-layout .dropzone { order: -1; }
