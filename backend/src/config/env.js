@@ -45,6 +45,10 @@ const env = {
   jwtExpiresIn: str('JWT_EXPIRES_IN', '24h'),
   cookieSameSite: str('COOKIE_SAMESITE', 'lax'),
   uploadDir: path.resolve(str('UPLOAD_DIR', './uploads')),
+  photoStorage: str('PHOTO_STORAGE', 'disk').toLowerCase(),
+  azureStorageAccount: str('AZURE_STORAGE_ACCOUNT', ''),
+  azureStorageContainer: str('AZURE_STORAGE_CONTAINER', 'photos'),
+  azureStorageConnectionString: str('AZURE_STORAGE_CONNECTION_STRING', ''),
   maxUploadMb: num('MAX_UPLOAD_MB', 5, { min: 0.1 }),
   aiServiceUrl: required('AI_SERVICE_URL').replace(/\/+$/, ''),
   aiServiceKey: str('AI_SERVICE_KEY'),
@@ -56,6 +60,18 @@ const env = {
 
 if (!['lax', 'strict', 'none'].includes(env.cookieSameSite.toLowerCase())) {
   invalid.push('COOKIE_SAMESITE (harus lax, strict, atau none)');
+}
+
+if (!['disk', 'blob'].includes(env.photoStorage)) {
+  invalid.push('PHOTO_STORAGE (harus disk atau blob)');
+} else if (
+  env.photoStorage === 'blob' &&
+  env.azureStorageConnectionString === '' &&
+  env.azureStorageAccount === ''
+) {
+  invalid.push(
+    'AZURE_STORAGE_CONNECTION_STRING atau AZURE_STORAGE_ACCOUNT (salah satu wajib diisi bila PHOTO_STORAGE=blob)',
+  );
 }
 
 if (invalid.length > 0) {

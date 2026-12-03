@@ -15,19 +15,27 @@ const create = async (req, res, next) => {
 
 const getPhoto = async (req, res, next) => {
   try {
-    const absolutePath = await detectionService.getPhotoForUser(
+    const { stream } = await detectionService.getPhotoForUser(
       req.params.detectionId,
       req.user.id,
     );
     res.set('Content-Type', 'image/jpeg');
     res.set('Cache-Control', 'private, max-age=86400');
-    res.sendFile(absolutePath, (err) => {
-      if (!err) return;
-      if (err.code === 'ENOENT') {
+
+    stream.on('error', (err) => {
+      if (res.headersSent) return res.destroy();
+      res.removeHeader('Content-Type');
+      res.removeHeader('Cache-Control');
+      if (err && (err.code === 'ENOENT' || err.statusCode === 404)) {
         return next(new AppError(404, 'NOT_FOUND', 'Foto tidak ditemukan'));
       }
       return next(err);
     });
+    // Klien memutus koneksi sebelum selesai -> hentikan stream.
+    res.on('close', () => {
+      if (!res.writableFinished) stream.destroy();
+    });
+    stream.pipe(res);
   } catch (err) {
     next(err);
   }

@@ -1,7 +1,6 @@
-const fs = require('fs');
 const express = require('express');
-const { env } = require('../config/env');
 const { query } = require('../config/db');
+const { checkStorage } = require('../services/photoStorage.service');
 
 const router = express.Router();
 
@@ -23,12 +22,12 @@ const checkDatabase = async () => {
   }
 };
 
-const checkUploadDir = async () => {
+const checkPhotoStorage = async () => {
   try {
-    await fs.promises.access(env.uploadDir, fs.constants.W_OK);
+    await checkStorage();
     return 'ok';
   } catch (err) {
-    console.error('Health check uploadDir gagal:', err.code || err.name);
+    console.error('Health check storage gagal:', err.code || err.name);
     return 'fail';
   }
 };
@@ -38,8 +37,10 @@ router.get('/health', async (req, res) => {
     return res.json({ status: 'ok' });
   }
 
-  const body = { database: await checkDatabase() };
-  if (env.uploadDir) body.uploadDir = await checkUploadDir();
+  const body = {
+    database: await checkDatabase(),
+    storage: await checkPhotoStorage(),
+  };
 
   const healthy = Object.values(body).every((v) => v === 'ok');
   return res
