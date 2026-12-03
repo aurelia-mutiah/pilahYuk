@@ -1,0 +1,60 @@
+name: Deploy to Azure VM
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Ketik DEPLOY untuk melanjutkan'
+        required: true
+
+jobs:
+  deploy:
+    if: ${{ github.event.inputs.confirm == 'DEPLOY' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+
+      - name: Build frontend (API domain KOSONG)
+        working-directory: frontend
+        env:
+          REACT_APP_API_DOMAIN: ''
+          REACT_APP_USE_MOCK: ''
+        run: |
+          npm ci
+          npm run build
+          ! grep -R "localhost:5000" dist
+
+      - name: Siapkan SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: Unggah frontend
+        run: |
+          rsync -az --delete -e "ssh -i ~/.ssh/id_deploy" \
+            frontend/dist/ ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:/var/www/pilahyuk/
+
+      - name: Unggah backend
+        run: |
+          rsync -az --delete \
+            --exclude node_modules --exclude .env --exclude uploads \
+            -e "ssh -i ~/.ssh/id_deploy" \
+            backend/ ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:/opt/pilahyuk/backend/
+
+      - name: Install, migrasi, restart, cek kesehatan
+        run: |
+          ssh -i ~/.ssh/id_deploy ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }} '
+            set -e
+            cd /opt/pilahyuk/backend && npm ci --omit=dev
+            sudo /usr/local/bin/pilahyuk-migrate
+            sudo /usr/bin/systemctl restart pilahyuk-backend
+            sleep 4
+            sudo /usr/bin/systemctl is-active pilahyuk-backend
+            curl -fsS http://127.0.0.1:5000/api/health
+          '
