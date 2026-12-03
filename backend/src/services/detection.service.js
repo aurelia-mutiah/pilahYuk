@@ -3,7 +3,7 @@ const crypto = require('crypto');
 const { env } = require('../config/env');
 const { AppError } = require('../utils/AppError');
 const detectionRepository = require('../repositories/detection.repository');
-const { savePhoto, getPhotoPath, deletePhoto } = require('./photoStorage.service');
+const { savePhoto, getPhotoStream, deletePhoto } = require('./photoStorage.service');
 const { classify } = require('./aiClassifier.service');
 const { getGuidance } = require('./guidance.service');
 
@@ -79,11 +79,16 @@ const getPhotoForUser = async (detectionId, userId) => {
   if (typeof detectionId !== 'string' || !UUID_RE.test(detectionId)) throw photoNotFound();
   const photoPath = await detectionRepository.findPhotoPathByIdAndUser(detectionId, userId);
   if (!photoPath) throw photoNotFound();
+  let result;
   try {
-    return getPhotoPath(photoPath);
-  } catch {
-    throw photoNotFound();
+    result = await getPhotoStream(photoPath);
+  } catch (err) {
+    // Nama berkas tidak valid -> 404; kegagalan storage lain diteruskan (500).
+    if (err && err.message === 'Nama berkas foto tidak valid') throw photoNotFound();
+    throw err;
   }
+  if (!result) throw photoNotFound();
+  return result;
 };
 
 module.exports = { createDetection, getPhotoForUser };
