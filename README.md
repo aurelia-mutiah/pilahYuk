@@ -42,3 +42,7 @@ cp .env.example .env
 npm run dev
 ```
 PowerShell: ganti `cp .env.example .env` dengan `Copy-Item .env.example .env`.
+
+
+## Repository AI
+Lihat kode sumber model klasifikasi sampah di [Repository AI PilahYuk](https://github.com/TheGasz/AI_PilahYuk).
